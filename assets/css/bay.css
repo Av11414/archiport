@@ -111,14 +111,15 @@
 /* ── 01 observe ─────────────────────────────────────────────── */
 .river { position: relative; height: 320vh; margin-top: clamp(64px, 10vh, 120px); }
 .river-pin { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 64px); padding: var(--nav-h) var(--pad) 24px; overflow: hidden; }
-.river-media { position: relative; overflow: hidden; aspect-ratio: 2550 / 1169; background: #dfe7ea; box-shadow: 0 30px 80px -40px rgba(30, 27, 24, .45); }
-.river-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; }
-.river-media figcaption { position: absolute; left: 12px; bottom: 10px; font-family: var(--data); font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+.river-media { position: relative; overflow: hidden; aspect-ratio: 16 / 10; max-height: calc(100svh - var(--nav-h) - 48px); margin: 0; background: #f2ede3; border-radius: 4px; box-shadow: 0 30px 80px -40px rgba(30, 27, 24, .45); }
+.river-media canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.river-media figcaption { position: absolute; right: 12px; bottom: 8px; font-family: var(--data); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; color: rgba(30,27,24,.5); }
+@media (max-width: 720px) { .river-media figcaption { display: none; } }
 .river-steps { position: relative; height: 62vh; }
 .river-step { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; opacity: 0; transform: translateY(24px); transition: opacity .6s var(--ease), transform .8s var(--ease); }
 .river-step.is-on { opacity: 1; transform: none; }
 .river-step .big { font-family: var(--display); font-size: clamp(80px, 10vw, 168px); line-height: .9; color: var(--blue); }
-.river-step .big small { font-size: .32em; color: var(--muted); margin-left: .2em; }
+.river-step .big small { display: block; font-size: .3em; color: var(--muted); margin: .25em 0 0 .06em; line-height: 1.1; }
 .river-step h3 { font-family: var(--display); font-weight: 400; font-size: clamp(28px, 2.6vw, 42px); margin: 10px 0 12px; line-height: 1.05; }
 .zone-meter { display: flex; height: 8px; margin: 22px 0 10px; gap: 3px; }
 .zone-meter i { flex: 1; background: var(--blue-soft); transition: background .5s; }
@@ -128,9 +129,12 @@
 .no-js .river-steps, .rm .river-steps { height: auto; }
 .no-js .river-step, .rm .river-step { position: relative; opacity: 1; transform: none; margin-bottom: 32px; }
 @media (max-width: 900px) {
-  .river-pin { grid-template-columns: 1fr; align-content: center; gap: 16px; }
-  .river-steps { height: 38vh; }
-  .river-step .big { font-size: 72px; }
+  .river-pin { grid-template-columns: 1fr; align-content: center; gap: 22px; }
+  .river-media { aspect-ratio: 4 / 3; max-height: 46svh; }
+  .river-steps { height: 36svh; }
+  .river-step { justify-content: flex-start; }
+  .river-step .big { font-size: clamp(56px, 9svh, 72px); }
+  .river-step .zone-meter { margin: 14px 0 8px; }
 }
 .legend { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; margin-top: 28px; font-family: var(--data); font-size: 11px; color: var(--muted); }
 .legend dt { letter-spacing: .2em; text-transform: uppercase; font-size: 9.5px; color: var(--fg); padding-top: 2px; }
@@ -472,6 +476,12 @@
 
 /* short phones (iPhone SE and the like): pinned scenes must still fit */
 @media (max-width: 900px) and (max-height: 760px) {
+  .river-pin { gap: 14px; }
+  .river-media { max-height: 36svh; }
+  .river-steps { height: 42svh; }
+  .river-step .big { font-size: 50px; }
+  .river-step .zone-meter { margin: 10px 0 6px; }
+  .river-step .body { font-size: 13px; line-height: 1.6; }
   .sun-svg { max-height: 33svh; } .sun-read { font-size: 44px; }
   .plans-stage { height: 30svh; } .plans-pin .lv-who { display: none; }
   .mass-stage { max-height: 44svh; }

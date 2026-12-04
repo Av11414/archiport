@@ -73,31 +73,199 @@
     if (window.ScrollTrigger) ScrollTrigger.addEventListener('refresh', place);
   }
 
-  /* ── River Street: three zones ─────────────────────────────── */
+  /* ── River Street: where people stayed, drawn live in plan ─────
+     Scroll walks the three zones; each zone's people arrive as it is
+     read. The water, the fountain and the passers-by keep moving. */
   function river() {
     var s = $('[data-river]'); if (!s) return;
-    var steps = $$('.river-step', s), img = $('.river-media img', s);
-    scrub(s, function (p) {
-      stepper(steps, Math.min(2, Math.floor(p * 3)));
-      if (!Site.rm) img.style.transform = 'scale(' + lerp(1.18, 1.02, p) + ') translate3d(' + lerp(-3, 3, p) + '%,' + lerp(-2, 2, p) + '%,0)';
-    }, { rmAt: 1 });
+    var steps = $$('.river-step', s), cv = $('.river-media canvas', s); if (!cv) return;
+    var ctx = cv.getContext('2d'), P = pen(ctx), R = rng(1409), TAU = Math.PI * 2, UP = -Math.PI / 2;
+    // average evening, 14–18 Sept after 5:30pm: 4.3 / 7.3 / 22.7 people staying
+    var Z = [
+      { n: 4, d: [0, 28], name: 'ZONE A · QUAY EDGE · 0–28 FT', act: ['W', 'C', 'X', 'W'] },
+      { n: 7, d: [28, 45], name: 'ZONE B · MID PLAZA · 28–45 FT', act: ['T', 'W', 'P', 'C', 'T', 'W', 'P'] },
+      { n: 23, d: [45, 71], name: 'ZONE C · TREE LINE · 45–71 FT', act: ['T/W', 'T', 'W', 'T/W', 'Z', 'T', 'G', 'W'] }
+    ];
+    var trees = [], benches = [], i, k;
+    for (i = 0; i < 9; i++) trees.push(oak(R, (i + .3 + R() * .4) / 9));
+    for (i = 0; i < 7; i++) benches.push((i + .5) / 7 + (R() - .5) * .04);
+    var people = [];
+    Z.forEach(function (z, zi) {
+      for (k = 0; k < z.n; k++) {
+        var o = { zone: zi, k: k, act: z.act[k % z.act.length], cam: zi === 0 && k === 1, j: R(), ph: R() * TAU };
+        if (zi === 2) { var bn = benches[k % benches.length]; o.u = bn + (R() - .5) * .07; o.v = .32 + R() * .5; o.face = UP + (R() - .5) * 1.4; }
+        else { o.u = .14 + R() * .8; o.v = zi === 0 ? .2 + R() * .45 : .15 + R() * .7; o.face = UP + (R() - .5) * (zi ? 2.4 : .7); }
+        people.push(o);
+      }
+    });
+    var passers = []; for (i = 0; i < 11; i++) passers.push({ u: R(), lane: i < 4 ? 0 : i < 8 ? 1 : 3, v: R(), sp: .5 + R() * .5, dir: R() < .5 ? -1 : 1, ph: R() * TAU });
+    var W, H, dpr, prog = 0, hl = [1, 0, 0], live = false, t0 = performance.now();
+    function size() { dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; draw(); }
+    function geo() {
+      var top = 0, q = H * .2, c = H * .87, ft = (c - q) / 71;
+      return { top: top, q: q, ft: ft, y: function (f) { return q + f * ft; }, c: c };
+    }
+    function reveal(zi) { var r = [[0, .22], [.36, .58], [.69, .92]][zi]; return clamp((prog - r[0]) / (r[1] - r[0]), 0, 1); }
+    function label(txt, x, y, col, align) {
+      ctx.textAlign = align || 'left'; ctx.lineJoin = 'round';
+      ctx.strokeStyle = 'rgba(242,237,227,.92)'; ctx.lineWidth = 4; ctx.strokeText(txt, x, y);
+      ctx.fillStyle = col; ctx.fillText(txt, x, y); ctx.textAlign = 'left';
+    }
+    function draw() {
+      if (!W) return;
+      var g = geo(), t = (performance.now() - t0) / 1000, sz = clamp(g.ft * 2.5, 6, 13), small = W < 560;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // paper, water, quay
+      ctx.fillStyle = '#f2ede3'; ctx.fillRect(0, 0, W, H);
+      var wg = ctx.createLinearGradient(0, 0, 0, g.q); wg.addColorStop(0, '#93a9b2'); wg.addColorStop(1, '#c4d2d6');
+      ctx.fillStyle = wg; ctx.fillRect(0, 0, W, g.q);
+      ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = 1;
+      for (k = 0; k < 6; k++) { var yy = 8 + k * (g.q - 16) / 5, off = (t * (14 + k * 3) + k * 61) % 120; ctx.beginPath(); for (var x = -120 + off; x < W; x += 120) { ctx.moveTo(x, yy); ctx.lineTo(x + 34, yy); } ctx.stroke(); }
+      ctx.fillStyle = '#efe9dd'; ctx.fillRect(0, g.q, W, g.c - g.q);
+      // the zone being read, lit
+      Z.forEach(function (z, zi) { if (hl[zi] > .01) { ctx.fillStyle = 'rgba(44,70,191,' + (.085 * hl[zi]).toFixed(3) + ')'; ctx.fillRect(0, g.y(z.d[0]), W, (z.d[1] - z.d[0]) * g.ft); } });
+      ctx.strokeStyle = 'rgba(30,27,24,.05)'; ctx.beginPath(); for (var py = g.q + g.ft * 4; py < g.c; py += g.ft * 4) { ctx.moveTo(0, py); ctx.lineTo(W, py); } ctx.stroke();
+      ctx.strokeStyle = INK; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(0, g.q); ctx.lineTo(W, g.q); ctx.stroke();
+      ctx.lineWidth = .8; ctx.beginPath(); ctx.moveTo(0, g.q + g.ft * 1.4); ctx.lineTo(W, g.q + g.ft * 1.4); ctx.stroke();
+      ctx.fillStyle = INK; for (x = 24; x < W; x += g.ft * 18) { ctx.beginPath(); ctx.arc(x, g.q + g.ft * .7, Math.max(1.6, g.ft * .35), 0, TAU); ctx.fill(); }
+      ctx.setLineDash([3, 5]); ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(30,27,24,.45)';
+      [28, 45].forEach(function (f) { ctx.beginPath(); ctx.moveTo(0, g.y(f)); ctx.lineTo(W, g.y(f)); ctx.stroke(); });
+      ctx.setLineDash([]);
+      // shopfronts
+      ctx.fillStyle = '#c9c1b1'; ctx.fillRect(0, g.c, W, H - g.c);
+      ctx.strokeStyle = INK; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(0, g.c); ctx.lineTo(W, g.c); ctx.stroke();
+      ctx.strokeStyle = 'rgba(30,27,24,.25)'; ctx.lineWidth = 1; ctx.beginPath(); for (x = 0; x < W; x += g.ft * 22) { ctx.moveTo(x, g.c); ctx.lineTo(x, H); } ctx.stroke();
+      // the fountain, still running
+      var fx = W * .055 + g.ft * 5, fy = g.y(45), fr = g.ft * 4.6;
+      ctx.fillStyle = '#b9cad0'; ctx.strokeStyle = INK; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(fx, fy, fr, 0, TAU); ctx.fill(); ctx.stroke();
+      ctx.lineWidth = .8; ctx.beginPath(); ctx.arc(fx, fy, fr * .8, 0, TAU); ctx.stroke();
+      for (k = 0; k < 3; k++) { var rp = ((t * .45 + k / 3) % 1); ctx.strokeStyle = 'rgba(255,255,255,' + (.8 * (1 - rp)).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(fx, fy, fr * .75 * rp + 1, 0, TAU); ctx.stroke(); }
+      // where people stayed: a warm field builds under them
+      var placed = [];
+      people.forEach(function (o) {
+        var r = reveal(o.zone) * Z[o.zone].n - o.k, a = clamp(r, 0, 1); if (a <= 0) return;
+        var z = Z[o.zone], x = o.u * W, y = g.y(lerp(z.d[0] + (o.zone ? 2 : 3.5), z.d[1] - 2.5, o.v));
+        if (o.zone === 2) y = g.y(lerp(52, 66, o.v));
+        if (Math.hypot(x - fx, y - fy) < fr + sz * 1.4) x += fr * 2.4;
+        placed.push({ o: o, x: x, y: y, a: a });
+      });
+      placed.forEach(function (q) {
+        var rr = g.ft * (q.o.zone === 2 ? 9 : 7), hg = ctx.createRadialGradient(q.x, q.y, 0, q.x, q.y, rr);
+        hg.addColorStop(0, 'rgba(176,74,51,' + (.2 * q.a).toFixed(3) + ')'); hg.addColorStop(1, 'rgba(176,74,51,0)');
+        ctx.fillStyle = hg; ctx.fillRect(q.x - rr, q.y - rr, rr * 2, rr * 2);
+      });
+      // benches under the trees
+      ctx.fillStyle = '#8a7660'; ctx.strokeStyle = 'rgba(30,27,24,.6)'; ctx.lineWidth = .8;
+      benches.forEach(function (b) { var bx = b * W, by = g.y(60); ctx.fillRect(bx - g.ft * 3, by - g.ft * .7, g.ft * 6, g.ft * 1.4); ctx.strokeRect(bx - g.ft * 3, by - g.ft * .7, g.ft * 6, g.ft * 1.4); });
+      function who(q, alpha) {
+        var e = 1 - Math.pow(1 - q.a, 3), look = q.o.face + Math.sin(t * .6 + q.o.ph) * .25;
+        ctx.globalAlpha = alpha * e; P.person(q.x, q.y, look, sz * (.7 + .3 * e), BLUE, q.o.cam, 0); ctx.globalAlpha = 1;
+        if (q.a < 1) { ctx.strokeStyle = 'rgba(44,70,191,' + (.7 * (1 - q.a)).toFixed(3) + ')'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(q.x, q.y, sz * (1 + q.a * 1.6), 0, TAU); ctx.stroke(); }
+      }
+      placed.forEach(function (q) { if (q.o.zone === 2) who(q, 1); });
+      trees.forEach(function (tr) { P.tree(tr, tr.u * W, g.y(58 + tr.dy * 8), g.ft * 8.5 * tr.r); });
+      placed.forEach(function (q) { if (q.o.zone === 2) who(q, .82); });
+      // people passing through, never stopping
+      passers.forEach(function (pp) {
+        var y = pp.lane === 3 ? g.y(69) : g.y(pp.lane === 0 ? lerp(6, 24, pp.v) : lerp(31, 42, pp.v));
+        var x = ((pp.u * W + pp.dir * t * pp.sp * g.ft * 3.2) % (W + 40) + W + 40) % (W + 40) - 20;
+        P.person(x, y, pp.dir > 0 ? 0 : Math.PI, sz * .92, '#a39a8c', false, Math.sin(t * 5 * pp.sp + pp.ph));
+      });
+      placed.forEach(function (q) { if (q.o.zone < 2) who(q, 1); });
+      // their activity, in the protocol's notation
+      ctx.font = (small ? 8 : 9) + 'px Cousine, monospace';
+      placed.forEach(function (q) { if (q.a > .6 && (!small || q.o.k % 2 === 0)) label(q.o.act, q.x + sz * 1.05, q.y - sz * .6, 'rgba(30,27,24,' + (.75 * (q.a - .6) / .4).toFixed(2) + ')'); });
+      // zone names, the one being read in ink
+      ctx.font = (small ? 8.5 : 10) + 'px Cousine, monospace';
+      Z.forEach(function (z, zi) {
+        var c = 'rgba(30,27,24,' + (.42 + .5 * hl[zi]).toFixed(2) + ')';
+        label(small ? z.name.replace(/ · [A-Z ]+ · /, ' · ') : z.name, W - 12, g.y(z.d[0]) + (small ? 11 : 15), c, 'right');
+      });
+      ctx.font = (small ? 8.5 : 10) + 'px Cousine, monospace';
+      label('SAVANNAH RIVER', 12, 18, 'rgba(30,27,24,.55)');
+      label('SHOPS · RIVER ST', 12, g.c + (H - g.c) / 2 + 4, 'rgba(30,27,24,.6)');
+    }
+    function frame() {
+      var cur = Math.min(2, Math.floor(prog * 3));
+      for (var z = 0; z < 3; z++) hl[z] += ((z === cur ? 1 : 0) - hl[z]) * .12;
+      draw();
+      if (live) requestAnimationFrame(frame);
+    }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { var was = live; live = e.isIntersecting; if (live && !was) requestAnimationFrame(frame); }); }).observe(cv);
+    else { live = true; requestAnimationFrame(frame); }
+    size(); addEventListener('resize', size);
+    if (document.fonts) document.fonts.ready.then(draw);
+    scrub(s, function (p) { prog = p; stepper(steps, Math.min(2, Math.floor(p * 3))); if (!live) draw(); }, { rmAt: 1 });
+  }
+
+  /* ── plan figures shared by the River Street drawings ──────── */
+  function oak(R, u) {
+    var TAU = Math.PI * 2, lobes = 13 + Math.floor(R() * 6), pr = [], br = [], k;
+    for (k = 0; k < lobes; k++) pr.push(.86 + R() * .14);
+    for (k = 0; k < 6 + Math.floor(R() * 3); k++) br.push({ a: R() * TAU, l: .45 + R() * .3, f: (R() - .5) * .9 });
+    return { u: u, r: .78 + R() * .34, dy: (R() - .5) * .25, rot: R() * TAU, pr: pr, br: br };
+  }
+  function pen(ctx) {
+    var TAU = Math.PI * 2;
+      // a person seen from above: shoulders, head, a phone held out when filming
+      function person(x, y, ang, sz, fill, cam, walk) {
+        ctx.save(); ctx.translate(x, y); ctx.rotate(ang + Math.PI / 2);
+        ctx.fillStyle = 'rgba(30,27,24,.14)'; ctx.beginPath(); ctx.ellipse(sz * .22, sz * .28, sz * .9, sz * .5, 0, 0, TAU); ctx.fill();
+        if (walk) { ctx.fillStyle = 'rgba(30,27,24,.55)'; ctx.beginPath(); ctx.ellipse(-sz * .32, walk * sz * .38, sz * .16, sz * .26, 0, 0, TAU); ctx.ellipse(sz * .32, -walk * sz * .38, sz * .16, sz * .26, 0, 0, TAU); ctx.fill(); }
+        ctx.fillStyle = fill; ctx.strokeStyle = 'rgba(30,27,24,.6)'; ctx.lineWidth = .8;
+        ctx.beginPath(); ctx.ellipse(0, 0, sz * .9, sz * .46, 0, 0, TAU); ctx.fill(); ctx.stroke();
+        if (cam) {
+          ctx.strokeStyle = fill; ctx.lineWidth = sz * .2; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(-sz * .55, -sz * .1); ctx.lineTo(-sz * .18, -sz * .78); ctx.moveTo(sz * .55, -sz * .1); ctx.lineTo(sz * .18, -sz * .78); ctx.stroke();
+          ctx.fillStyle = '#fbfaf6'; ctx.strokeStyle = INK; ctx.lineWidth = .7; ctx.fillRect(-sz * .26, -sz * 1.02, sz * .52, sz * .2); ctx.strokeRect(-sz * .26, -sz * 1.02, sz * .52, sz * .2);
+        }
+        // arms at the sides unless they are holding a phone
+        if (!cam) { ctx.fillStyle = fill; ctx.strokeStyle = 'rgba(30,27,24,.6)'; ctx.lineWidth = .8; [-1, 1].forEach(function (sd) { ctx.beginPath(); ctx.ellipse(sd * sz * .9, sz * .04, sz * .17, sz * .3, 0, 0, TAU); ctx.fill(); ctx.stroke(); }); }
+        ctx.fillStyle = '#4a3a2e'; ctx.strokeStyle = 'rgba(30,27,24,.9)'; ctx.lineWidth = .8;
+        ctx.beginPath(); ctx.ellipse(0, -sz * .04, sz * .3, sz * .34, 0, 0, TAU); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.beginPath(); ctx.arc(-sz * .08, -sz * .14, sz * .12, 0, TAU); ctx.fill();
+        ctx.restore();
+      }
+
+      function tree(t, x, y, r) {
+        var n = t.pr.length, i, a, pts = [];
+        for (i = 0; i < n; i++) { a = t.rot + i / n * TAU; pts.push([Math.cos(a) * r * t.pr[i], Math.sin(a) * r * t.pr[i]]); }
+        function canopy(ox, oy) {
+          ctx.beginPath();
+          for (i = 0; i < n; i++) {
+            var p0 = pts[i], p1 = pts[(i + 1) % n], mx = (p0[0] + p1[0]) / 2, my = (p0[1] + p1[1]) / 2, ml = Math.hypot(mx, my) || 1, bulge = 1.16;
+            if (!i) ctx.moveTo(x + ox + p0[0], y + oy + p0[1]);
+            ctx.quadraticCurveTo(x + ox + mx / ml * ml * bulge, y + oy + my / ml * ml * bulge, x + ox + p1[0], y + oy + p1[1]);
+          }
+          ctx.closePath();
+        }
+        ctx.fillStyle = 'rgba(52,62,40,.14)'; canopy(r * .16, r * .2); ctx.fill();
+        var gr = ctx.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r * 1.1);
+        gr.addColorStop(0, 'rgba(150,170,128,.62)'); gr.addColorStop(1, 'rgba(98,122,86,.62)');
+        ctx.fillStyle = gr; ctx.strokeStyle = 'rgba(62,82,56,.7)'; ctx.lineWidth = 1; canopy(0, 0); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = 'rgba(58,72,48,.5)'; ctx.lineWidth = 1.1; ctx.lineCap = 'round';
+        t.br.forEach(function (b) {
+          var ex = x + Math.cos(b.a) * r * b.l, ey = y + Math.sin(b.a) * r * b.l;
+          ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(ex, ey);
+          ctx.moveTo(x + (ex - x) * .55, y + (ey - y) * .55); ctx.lineTo(x + Math.cos(b.a + b.f) * r * (b.l + .12), y + Math.sin(b.a + b.f) * r * (b.l + .12));
+          ctx.stroke();
+        });
+        ctx.fillStyle = '#5b4a3a'; ctx.beginPath(); ctx.arc(x, y, Math.max(2, r * .055), 0, TAU); ctx.fill();
+      }
+
+      return { person: person, tree: tree };
   }
 
   /* ── the boat at 6:22: River Street in plan, drawn from above ── */
   function boat() {
     var s = $('[data-boat]'); if (!s) return;
-    var cv = $('canvas', s), ctx = cv.getContext('2d'), clock = $('[data-clock]', s), edge = $('[data-edge]', s), caps = $$('.boat-cap p', s);
+    var cv = $('canvas', s), ctx = cv.getContext('2d'), P = pen(ctx), person = P.person, tree = P.tree, clock = $('[data-clock]', s), edge = $('[data-edge]', s), caps = $$('.boat-cap p', s);
     var W, H, dpr, R = rng(622), TAU = Math.PI * 2, UP = -Math.PI / 2;
     // 37 people staying (the last count), spread by the zone shares 4.3 / 7.3 / 22.7
     var people = [];
     [[0, 4], [1, 7], [2, 26]].forEach(function (z) { for (var i = 0; i < z[1]; i++) people.push({ zone: z[0], u: R(), v: R(), j: R(), cam: R() < .7, delay: R(), face: UP + (R() - .5) * 2.6 }); });
     // live oaks along the shop side: a lobed canopy, its branches, its shadow
-    var trees = []; for (var i = 0; i < 15; i++) {
-      var lobes = 13 + Math.floor(R() * 6), pr = [];
-      for (var k = 0; k < lobes; k++) pr.push(.86 + R() * .14);
-      var br = []; for (k = 0; k < 6 + Math.floor(R() * 3); k++) br.push({ a: R() * TAU, l: .45 + R() * .3, f: (R() - .5) * .9 });
-      trees.push({ u: (i + .25 + R() * .5) / 15, r: .78 + R() * .34, dy: (R() - .5) * .25, rot: R() * TAU, pr: pr, br: br });
-    }
+    var trees = []; for (var i = 0; i < 15; i++) trees.push(oak(R, (i + .25 + R() * .5) / 15));
     var passers = []; for (i = 0; i < 18; i++) passers.push({ u: R(), v: R(), sp: .35 + R() * .5, dir: R() < .5 ? -1 : 1, ph: R() * TAU });
     var deck = []; for (i = 0; i < 16; i++) deck.push(R());
     function size() { dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; draw(last); }
@@ -106,52 +274,6 @@
       return { top: top, q: q, a: q + band * (28 / 71), b: q + band * (45 / 71), c: q + band, shops: q + band, ft: band / 71 };
     }
     var last = 0;
-
-    // a person seen from above: shoulders, head, a phone held out when filming
-    function person(x, y, ang, sz, fill, cam, walk) {
-      ctx.save(); ctx.translate(x, y); ctx.rotate(ang + Math.PI / 2);
-      ctx.fillStyle = 'rgba(30,27,24,.14)'; ctx.beginPath(); ctx.ellipse(sz * .22, sz * .28, sz * .9, sz * .5, 0, 0, TAU); ctx.fill();
-      if (walk) { ctx.fillStyle = 'rgba(30,27,24,.55)'; ctx.beginPath(); ctx.ellipse(-sz * .32, walk * sz * .38, sz * .16, sz * .26, 0, 0, TAU); ctx.ellipse(sz * .32, -walk * sz * .38, sz * .16, sz * .26, 0, 0, TAU); ctx.fill(); }
-      ctx.fillStyle = fill; ctx.strokeStyle = 'rgba(30,27,24,.6)'; ctx.lineWidth = .8;
-      ctx.beginPath(); ctx.ellipse(0, 0, sz * .9, sz * .46, 0, 0, TAU); ctx.fill(); ctx.stroke();
-      if (cam) {
-        ctx.strokeStyle = fill; ctx.lineWidth = sz * .2; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(-sz * .55, -sz * .1); ctx.lineTo(-sz * .18, -sz * .78); ctx.moveTo(sz * .55, -sz * .1); ctx.lineTo(sz * .18, -sz * .78); ctx.stroke();
-        ctx.fillStyle = '#fbfaf6'; ctx.strokeStyle = INK; ctx.lineWidth = .7; ctx.fillRect(-sz * .26, -sz * 1.02, sz * .52, sz * .2); ctx.strokeRect(-sz * .26, -sz * 1.02, sz * .52, sz * .2);
-      }
-      // arms at the sides unless they are holding a phone
-      if (!cam) { ctx.fillStyle = fill; ctx.strokeStyle = 'rgba(30,27,24,.6)'; ctx.lineWidth = .8; [-1, 1].forEach(function (sd) { ctx.beginPath(); ctx.ellipse(sd * sz * .9, sz * .04, sz * .17, sz * .3, 0, 0, TAU); ctx.fill(); ctx.stroke(); }); }
-      ctx.fillStyle = '#4a3a2e'; ctx.strokeStyle = 'rgba(30,27,24,.9)'; ctx.lineWidth = .8;
-      ctx.beginPath(); ctx.ellipse(0, -sz * .04, sz * .3, sz * .34, 0, 0, TAU); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.beginPath(); ctx.arc(-sz * .08, -sz * .14, sz * .12, 0, TAU); ctx.fill();
-      ctx.restore();
-    }
-
-    function tree(t, x, y, r) {
-      var n = t.pr.length, i, a, pts = [];
-      for (i = 0; i < n; i++) { a = t.rot + i / n * TAU; pts.push([Math.cos(a) * r * t.pr[i], Math.sin(a) * r * t.pr[i]]); }
-      function canopy(ox, oy) {
-        ctx.beginPath();
-        for (i = 0; i < n; i++) {
-          var p0 = pts[i], p1 = pts[(i + 1) % n], mx = (p0[0] + p1[0]) / 2, my = (p0[1] + p1[1]) / 2, ml = Math.hypot(mx, my) || 1, bulge = 1.16;
-          if (!i) ctx.moveTo(x + ox + p0[0], y + oy + p0[1]);
-          ctx.quadraticCurveTo(x + ox + mx / ml * ml * bulge, y + oy + my / ml * ml * bulge, x + ox + p1[0], y + oy + p1[1]);
-        }
-        ctx.closePath();
-      }
-      ctx.fillStyle = 'rgba(52,62,40,.14)'; canopy(r * .16, r * .2); ctx.fill();
-      var gr = ctx.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r * 1.1);
-      gr.addColorStop(0, 'rgba(150,170,128,.62)'); gr.addColorStop(1, 'rgba(98,122,86,.62)');
-      ctx.fillStyle = gr; ctx.strokeStyle = 'rgba(62,82,56,.7)'; ctx.lineWidth = 1; canopy(0, 0); ctx.fill(); ctx.stroke();
-      ctx.strokeStyle = 'rgba(58,72,48,.5)'; ctx.lineWidth = 1.1; ctx.lineCap = 'round';
-      t.br.forEach(function (b) {
-        var ex = x + Math.cos(b.a) * r * b.l, ey = y + Math.sin(b.a) * r * b.l;
-        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(ex, ey);
-        ctx.moveTo(x + (ex - x) * .55, y + (ey - y) * .55); ctx.lineTo(x + Math.cos(b.a + b.f) * r * (b.l + .12), y + Math.sin(b.a + b.f) * r * (b.l + .12));
-        ctx.stroke();
-      });
-      ctx.fillStyle = '#5b4a3a'; ctx.beginPath(); ctx.arc(x, y, Math.max(2, r * .055), 0, TAU); ctx.fill();
-    }
 
     // a Savannah paddlewheeler in plan, bow to the right
     function riverboat(cx, cy, L, Bm, m) {

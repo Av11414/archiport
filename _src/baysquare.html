@@ -1,0 +1,682 @@
+title: Bay Square, ARCH 310 — Arav Jivani
+desc: Bay Square: a public square, a theatre below ground and a green roof at 502 W Bay St, Savannah. Three levels, each shaped around a state of mind and arranged by proxemics. ARCH 310, SCAD, Fall 2026.
+theme: #f2ede3
+css: bay
+body: t-bay on-light
+nav: portfolio.html
+progress: 1
+js: baysquare
+og: images/bay/exterior-sm.webp
+---
+<nav class="rail" aria-label="Chapters">
+  <div class="rail-line"></div><div class="rail-fill"></div>
+  <a href="#observe" data-ch="observe">&times;<span>01 &middot; River Street</span></a>
+  <a href="#site" data-ch="site">&times;<span>02 &middot; Three roads</span></a>
+  <a href="#idea" data-ch="idea">&times;<span>03 &middot; Three states of mind</span></a>
+  <a href="#proxemics" data-ch="proxemics">&times;<span>04 &middot; Proxemics</span></a>
+  <a href="#propose" data-ch="propose">&times;<span>05 &middot; Bay Square</span></a>
+  <a href="#keep" data-ch="keep">&times;<span>06 &middot; What I am keeping</span></a>
+</nav>
+
+<main id="main">
+
+<!-- ═══ HERO ═══════════════════════════════════════════════ -->
+<section class="bs-hero" aria-label="Bay Square">
+  <div class="bs-hero-pin">
+    <svg class="bs-thread" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+      <defs><mask id="threadMask"><path class="thread-m" d="M0,600 C24,560 8,352 46,348 L740,338 C786,334 812,318 806,298 C800,276 770,280 772,300 C774,322 806,336 840,342 C900,354 934,372 950,420 C968,480 972,560 1000,600" stroke="#fff" stroke-width="6" fill="none"/></mask></defs>
+      <path mask="url(#threadMask)" d="M0,600 C24,560 8,352 46,348 L740,338 C786,334 812,318 806,298 C800,276 770,280 772,300 C774,322 806,336 840,342 C900,354 934,372 950,420 C968,480 972,560 1000,600"/>
+    </svg>
+    <div class="bs-title-wrap">
+      <p class="label b">ARCH 310 &nbsp;&middot;&nbsp; Basis of Design</p>
+      <h1 class="bs-title">Bay Square</h1>
+      <p class="bs-kicker">A public square, a theatre below and a garden above &nbsp;&middot;&nbsp; 502 W Bay St, Savannah</p>
+    </div>
+    <div class="bs-hero-meta">
+      <div><span class="label">Studio</span><span>ARCH 310 &middot; Prof. White</span></div>
+      <div><span class="label">School</span><span>SCAD &middot; BFA Architecture</span></div>
+      <div><span class="label">Term</span><span>Fall 2026</span></div>
+      <div><span class="label">Site</span><span>Bay St at MLK Jr Blvd</span></div>
+    </div>
+    <div class="bs-frame">
+      <img src="images/bay/exterior.webp" srcset="images/bay/exterior-sm.webp 1200w, images/bay/exterior.webp 2400w" sizes="100vw" alt="Aerial render of Bay Square at the corner of Bay Street and MLK Jr Blvd: a glass lobby under a sloped green roof punched with circular light wells, people crossing the plaza." fetchpriority="high">
+      <div class="bs-frame-copy">
+        <p class="label">Design statement</p>
+        <p>Come alone, and leave as part of Savannah.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ THE QUESTION ═══════════════════════════════════════ -->
+<section class="bs-q" id="thread">
+  <div class="wrap">
+    <p class="label b">00 &nbsp;&middot;&nbsp; A thread</p>
+    <p class="q" data-lines>Where do people <em>choose</em> to be, and how <em>close</em> do they stand to each other?</p>
+    <div class="bs-q-grid">
+      <div class="body-l" data-reveal>
+        <p>This project follows ARCH 310 from watching people on River Street to designing a building at 502 W Bay St. Every step asked the same question.</p>
+        <p>Bay Square is three levels, each shaped around a state of mind and arranged by <strong>proxemics</strong>, the distances people keep from each other. On the green roof you are at your calmest and most collected, alone with yourself above the city. At street level the square wraps around you and draws strangers into one shared room. Down in the theatre you become part of a larger community, all there for the same thing you are.</p>
+      </div>
+      <ol class="toc" data-reveal style="--d:.15s">
+        <li><a href="#observe"><span class="label">01 &middot; Observe &middot; A1</span><span class="serif">river street</span><span class="label">&darr;</span></a></li>
+        <li><a href="#site"><span class="label">02 &middot; Read the site &middot; A2</span><span class="serif">one corner, three roads</span><span class="label">&darr;</span></a></li>
+        <li><a href="#idea"><span class="label">03 &middot; The idea &middot; A5</span><span class="serif">three states of mind</span><span class="label">&darr;</span></a></li>
+        <li><a href="#proxemics"><span class="label">04 &middot; Measure closeness &middot; A3</span><span class="serif">proxemics</span><span class="label">&darr;</span></a></li>
+        <li><a href="#propose"><span class="label">05 &middot; Propose &middot; A5</span><span class="serif">bay square</span><span class="label">&darr;</span></a></li>
+        <li><a href="#keep"><span class="label">06 &middot; Carry forward</span><span class="serif">what i am keeping</span><span class="label">&darr;</span></a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 01 OBSERVE ═════════════════════════════════════════ -->
+<section class="ch" id="observe" data-ch="observe">
+  <div class="wrap">
+    <div class="ch-head">
+      <p class="ch-num">01 &nbsp;&middot;&nbsp; Observe &nbsp;&middot;&nbsp; A1</p>
+      <h2 class="ch-title" data-lines>river street</h2>
+      <div class="ch-lede body-l" data-reveal>
+        <p>For five evenings after 5:30pm, 14 to 18 September, I recorded where people stopped on River Street, what they did and how they moved. <strong>66%</strong> stayed along the tree line rather than at the water. The trees gave shade and felt enclosing, so people gathered under them.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="river" data-river>
+    <div class="river-pin">
+      <figure class="river-media" data-inspect="River Street, 14–18 Sept, after 5:30pm" data-inspect-bg="#1d2a33" data-inspect-fg="#f2ede3">
+        <img src="images/bay/river.webp" alt="Heat map of River Street from above: the river runs along the top, a purple band marks the quay edge, and warm red and orange patches of people staying cluster in the tree line furthest from the water." loading="lazy" decoding="async">
+        <figcaption>fig. 01 &nbsp;&middot;&nbsp; River Street, Sept 14&ndash;18, after 5:30pm</figcaption>
+      </figure>
+      <div class="river-steps">
+        <div class="river-step is-on">
+          <p class="label b">Zone A &nbsp;&middot;&nbsp; quay edge &nbsp;&middot;&nbsp; 0&ndash;28 ft from the water</p>
+          <p class="big num">4.3<small>people staying</small></p>
+          <div class="zone-meter"><i class="on"></i><i></i><i></i></div>
+          <p class="body">The water is the reason to come, but the edge is open and in full sun. Few people stay there.</p>
+        </div>
+        <div class="river-step">
+          <p class="label b">Zone B &nbsp;&middot;&nbsp; mid plaza &nbsp;&middot;&nbsp; 28&ndash;45 ft</p>
+          <p class="big num">7.3<small>people staying</small></p>
+          <div class="zone-meter"><i class="on"></i><i class="on"></i><i></i></div>
+          <p class="body">Further back, a few more. Occupation rises with distance from the water.</p>
+        </div>
+        <div class="river-step">
+          <p class="label b">Zone C &nbsp;&middot;&nbsp; tree line &nbsp;&middot;&nbsp; 45&ndash;71 ft</p>
+          <p class="big num">22.7<small>people staying</small></p>
+          <div class="zone-meter"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+          <p class="body">Under the trees, three times as many as anywhere else: 66% of everyone who stayed. Shade and enclosure decide where people choose to be.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <dl class="legend" data-reveal>
+      <dt>Zones</dt><dd>A 0&ndash;28 ft &middot; B 28&ndash;45 ft &middot; C 45&ndash;71 ft from the water</dd>
+      <dt>Activity</dt><dd>T talk &middot; W watch river &middot; T/W both &middot; X exercise &middot; M moving &middot; P phone &middot; C camera &middot; G play &middot; S shop &middot; Z wait</dd>
+      <dt>Walking</dt><dd>route + direction &middot; stop 5s+ &middot; &times; obstruction. River at the top; the circle shows where the strip sits on the Savannah waterfront.</dd>
+    </dl>
+  </div>
+
+  <!-- the numbers -->
+  <div class="section">
+    <div class="wrap">
+      <div class="numbers" data-reveal>
+        <div class="copy">
+          <p class="label b">The numbers</p>
+          <h3 class="sub" style="margin-top:14px">the numbers</h3>
+          <div class="body" style="margin-top:22px"><p>Twice as many people passed by the end of the night, but the number who stopped barely changed. Moving past and staying are different behaviours; more of one does not produce more of the other.</p></div>
+        </div>
+        <div class="stay-chart">
+          <p class="label" style="margin-bottom:56px">People staying &middot; by distance from the water</p>
+          <div class="stay-bars">
+            <div style="--v:4.3;--i:0"><b class="num">4.3</b></div>
+            <div style="--v:7.3;--i:1"><b class="num">7.3</b></div>
+            <div class="hi" style="--v:22.7;--i:2"><b class="num blue">22.7</b></div>
+          </div>
+          <div class="stay-x"><span>quay edge<small>0&ndash;28 ft</small></span><span>mid plaza<small>28&ndash;45 ft</small></span><span>tree line<small>45&ndash;71 ft</small></span></div>
+        </div>
+        <div class="faced">
+          <p class="label" style="margin-bottom:16px">What 96 people faced</p>
+          <div class="faced-row" style="--i:0"><span>river</span><i style="--v:55"></i><span class="num">55</span></div>
+          <div class="faced-row" style="--i:1"><span>their group</span><i style="--v:25"></i><span class="num">25</span></div>
+          <div class="faced-row" style="--i:2"><span>the walk</span><i style="--v:10"></i><span class="num">10</span></div>
+          <div class="faced-row" style="--i:3"><span>shops</span><i style="--v:3"></i><span class="num">3</span></div>
+          <div class="faced-row" style="--i:4"><span>head down</span><i style="--v:3"></i><span class="num">3</span></div>
+        </div>
+        <div class="flow">
+          <div><p class="label">Passing</p><p class="serif num">10<span class="arrow">&rarr;</span><b>21</b></p><p class="label">people a minute, first count to last</p></div>
+          <div><p class="label">Staying</p><p class="serif num">35<span class="arrow">&rarr;</span><b>37</b></p><p class="label">people, first count to last</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- the boat -->
+  <div class="boat" data-boat>
+    <div class="boat-pin">
+      <canvas aria-hidden="true"></canvas>
+      <div class="boat-hud">
+        <p class="boat-clock num"><span data-clock>6:00</span><small> pm</small></p>
+        <div class="boat-cap" aria-live="polite">
+        <p class="is-on">An ordinary evening. Most people stay back under the trees.</p>
+        <p>6:22pm. One boat passes. Everyone comes to the edge at once and starts taking photos.</p>
+        <p>That one moment drew more people than the half hour before it.</p>
+      </div>
+        <p class="boat-count"><b class="num" data-edge>4</b>people at the edge</p>
+      </div>
+
+      <div class="boat-key"><span><i style="background:#2c46bf"></i>staying</span><br><span><i style="background:#9a9286"></i>passing</span><br><span>scroll &nbsp;&middot;&nbsp; time</span></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="keep" data-reveal>
+      <p class="label">Keeping &nbsp;&middot;&nbsp; 01</p>
+      <p>one moment can bring everyone together</p>
+      <svg viewBox="0 0 1000 72" preserveAspectRatio="none" aria-hidden="true"><path d="M0,70 C60,66 40,8 120,6 L760,6 C860,6 900,60 1000,70"/></svg>
+    </div>
+  </div>
+
+  <!-- alone -->
+  <div class="section">
+    <div class="wrap">
+      <div class="alone" data-reveal>
+        <div class="copy">
+          <p class="label b">Observe</p>
+          <h3 class="sub" style="margin-top:14px">alone</h3>
+          <div class="body" style="margin-top:22px"><p>55% of people came alone. When a stranger sat on a bench, it became a seat for one instead of three.</p></div>
+        </div>
+        <div class="alone-viz">
+          <div>
+            <p class="big num"><span data-count="41">41</span><small>of 74</small></p>
+            <div class="dots" data-dots="74" data-on="41" aria-hidden="true"></div>
+            <p class="label">Came alone &middot; people counted on River St</p>
+          </div>
+          <div>
+            <p class="big num"><span data-count="11">11</span><small>of 33 seats</small></p>
+            <div class="benches" data-benches="11" aria-hidden="true"></div>
+            <p class="label">People on the benches &middot; every bench taken, one person each</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 02 READ THE SITE ═══════════════════════════════════ -->
+<section class="ch" id="site" data-ch="site">
+  <div class="wrap">
+    <div class="ch-head">
+      <p class="ch-num">02 &nbsp;&middot;&nbsp; Read the site &nbsp;&middot;&nbsp; A2</p>
+      <h2 class="ch-title" data-lines>three roads</h2>
+      <div class="ch-lede body-l" data-reveal>
+        <p>The site is a gas station at 502 W Bay St, on the corner of MLK Jr Blvd. Indian St brings students, Bay St brings tourists and MLK brings both, with a peak of <strong>34 people at 4:30pm</strong> on a Monday.</p>
+      </div>
+    </div>
+
+    <div class="site-grid">
+      <figure class="site-map" style="margin:0" data-reveal>
+        <div class="media" data-inspect="Indian Street · pedestrian movement + sun study · 01 Oct 2026" data-inspect-bg="#f2ede3">
+          <img src="images/bay/site.webp" alt="Aerial site map of the corner of Bay Street and MLK Jr Blvd: blue arrows trace students and tourists along Indian Street, a green arrow marks bikes heading toward Bay Street, red crosses mark obstructed edges at the gas station, and a gold arc traces the sun from sunrise in the east to sunset in the west." loading="lazy" decoding="async">
+        </div>
+        <div class="cap"><span class="label">Indian Street &middot; pedestrian movement + sun study &middot; 01 Oct 2026</span><span class="label">click to inspect</span></div>
+      </figure>
+      <div class="site-side" data-reveal style="--d:.1s">
+        <ul class="key">
+          <li><i class="box"></i>Study site</li>
+          <li><i style="border-color:var(--blue)"></i>Students + tourists</li>
+          <li><i style="border-color:#3f8f6e"></i>Bikes toward Bay St</li>
+          <li><i style="border-color:#a5814d"></i>Vehicle access</li>
+          <li><i class="x">&times;</i>Obstructed edge</li>
+          <li><i class="ring"></i>Crossing zone</li>
+        </ul>
+        <p class="body" style="margin-top:22px">Plan-view sun bearings; arc radius schematic. Airport temperatures, not site readings.</p>
+      </div>
+    </div>
+
+    <div class="pass" data-reveal>
+      <div class="copy">
+        <p class="label b">Counts</p>
+        <h3 class="sub" style="margin-top:14px">who passes</h3>
+        <div class="body" style="margin-top:22px"><p>Eight counting sessions across a Sunday, a Monday and a Thursday. Students dominate the weekday; tourists arrive at the weekend and late in the afternoon.</p></div>
+      </div>
+      <div class="pass-chart">
+        <p class="label" style="margin-bottom:14px">People passing the site &middot; per session</p>
+        <div class="pass-key"><span><i class="c-stu"></i>students</span><span><i class="c-tou"></i>tourists</span><span><i class="c-wor"></i>workers</span></div>
+        <div data-pass></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- sun -->
+  <div class="sun" data-sun>
+    <div class="sun-pin">
+      <div>
+        <p class="label b">Read the site &nbsp;&middot;&nbsp; sun</p>
+        <h3 class="sub" style="margin-top:14px">sun</h3>
+        <div class="body" style="margin-top:20px"><p>On 1 October the corner sat in direct sun and reached 88&deg;F by 3pm. People waited in the shade of the one tree on the sidewalk.</p></div>
+        <p class="sun-read num" style="margin-top:30px"><span data-sun-time>7:18</span><small data-sun-ap> am</small></p>
+        <p class="label b" data-sun-note style="margin-top:10px">Sunrise &middot; east</p>
+        <label class="sr-only" for="sunRange">Time of day</label>
+        <input class="sun-range" id="sunRange" type="range" min="0" max="1000" value="0" data-noinspect>
+      </div>
+      <svg class="sun-svg" viewBox="-70 0 740 560" aria-label="Sun path over the site on 1 October: sunrise 7:18am in the east, solar noon 1:14pm, 88°F around 3pm, sunset 7:09pm in the west.">
+        <defs>
+          <radialGradient id="sunGlow"><stop offset="0" stop-color="#e9b54f" stop-opacity=".55"/><stop offset="1" stop-color="#e9b54f" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle cx="300" cy="260" r="236" fill="none" stroke="#1e1b18" stroke-opacity=".18" stroke-dasharray="2 5"/>
+        <text x="300" y="14" text-anchor="middle" font-family="Cousine" font-size="12" fill="#1e1b18">N</text>
+        <path d="M300,24 L300,40" stroke="#1e1b18" stroke-width="1"/>
+        <!-- streets -->
+        <g font-family="Cousine" font-size="10" letter-spacing="2" fill="#6f685e">
+          <path d="M80,150 L520,240" stroke="#1e1b18" stroke-opacity=".12" stroke-width="26" fill="none"/>
+          <text transform="translate(120,150) rotate(11.5)">INDIAN ST</text>
+          <path d="M70,330 L540,330" stroke="#1e1b18" stroke-opacity=".12" stroke-width="30" fill="none"/>
+          <text x="90" y="334">W BAY ST</text>
+          <path d="M392,60 L392,480" stroke="#1e1b18" stroke-opacity=".12" stroke-width="30" fill="none"/>
+          <text transform="translate(396,90) rotate(90)">MLK JR BLVD</text>
+        </g>
+        <!-- site -->
+        <path d="M250,205 L360,226 L362,308 L262,310 Z" fill="#b04a33" fill-opacity=".18" stroke="#b04a33" stroke-width="1.5"/>
+        <rect x="250" y="205" width="0" height="0" fill="url(#sunGlow)" data-sun-wash/>
+        <!-- tree and its shadow -->
+        <g data-tree transform="translate(372,300)">
+          <ellipse data-shadow cx="0" cy="0" rx="34" ry="13" fill="#1e1b18" fill-opacity=".22"/>
+          <circle r="13" fill="#55704c"/><circle r="13" fill="none" stroke="#3e5537"/>
+        </g>
+        <!-- arc -->
+        <path data-sun-arc d="M536,260 A236,130 0 0 1 64,260" fill="none" stroke="#c8963e" stroke-width="2"/>
+        <g font-family="Cousine" font-size="10.5" fill="#1e1b18">
+          <text x="548" y="256">sunrise 7:18am</text>
+          <text x="52" y="256" text-anchor="end">sunset 7:09pm</text>
+          <text x="300" y="412" text-anchor="middle">noon 1:14pm</text>
+          <text x="198" y="400" text-anchor="end" fill="#b04a33">88&deg;F &middot; around 3pm</text>
+        </g>
+        <circle cx="300" cy="390" r="3" fill="#1e1b18"/>
+        <circle data-sun-hot cx="210" cy="386" r="3" fill="#b04a33"/>
+        <g data-sun-dot><circle r="34" fill="url(#sunGlow)"/><circle r="11" fill="#e2a93c"/></g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- program -->
+  <div class="section">
+    <div class="wrap">
+      <div class="venn">
+        <div class="copy" data-reveal>
+          <p class="label b">Read the site &nbsp;&middot;&nbsp; program</p>
+          <h3 class="sub" style="margin-top:14px">program</h3>
+          <div class="body" style="margin-top:20px"><p>The counts showed the site is used mostly by students, tourists and locals. So I combined three programs for all of them: a public square, a meditation space and a performing arts centre. The diagram shows what each needs, and what they share.</p></div>
+          <div class="venn-pills" role="group" aria-label="Highlight a program">
+            <button type="button" data-set="s" aria-pressed="false">Square</button>
+            <button type="button" data-set="m" aria-pressed="false">Meditation</button>
+            <button type="button" data-set="p" aria-pressed="false">Performing arts</button>
+          </div>
+        </div>
+        <svg class="venn-svg" viewBox="0 0 700 640" data-venn aria-label="Venn diagram of the three programs. Square: trees in a square, public space, open, seating. Meditation space: controlled environment, ambient music, ambient lighting. Performing arts centre: music, good acoustics, golden lighting, instruments. Square and meditation share: nature-driven, audio and visuals affect space, scents, mostly silent, sun-driven. Square and performing arts share: a good place to jam with a group. All three: relaxing, can be open to the public.">
+          <g class="vc" data-c="s"><circle data-set="s" cx="240" cy="230" r="190" fill="#2c46bf" fill-opacity=".09" stroke="#2c46bf" stroke-width="2"/></g>
+          <g class="vc" data-c="m"><circle data-set="m" cx="460" cy="230" r="190" fill="#55704c" fill-opacity=".1" stroke="#4e7c66" stroke-width="2"/></g>
+          <g class="vc" data-c="p"><circle data-set="p" cx="350" cy="420" r="190" fill="#b04a33" fill-opacity=".09" stroke="#b5694a" stroke-width="2"/></g>
+          <g text-anchor="middle">
+            <text class="nm" x="128" y="186" fill="#2c46bf" data-in="s">Square</text>
+            <text x="128" y="138" data-in="s">Trees in a square</text>
+            <text x="122" y="228" data-in="s">Public space</text>
+            <text x="122" y="256" data-in="s">Open</text>
+            <text x="122" y="284" data-in="s">Seating</text>
+            <text x="350" y="104" data-in="sm">Nature-driven</text>
+            <text x="350" y="132" data-in="sm">Audio and visuals</text>
+            <text x="350" y="146" data-in="sm">affect space</text>
+            <text x="350" y="172" data-in="sm">Scents</text>
+            <text x="350" y="198" data-in="sm">Mostly silent</text>
+            <text x="350" y="222" data-in="sm">Sun-driven</text>
+            <text class="nm" x="578" y="160" fill="#4e7c66" data-in="m">Meditation</text>
+            <text class="nm" x="578" y="179" fill="#4e7c66" data-in="m">space</text>
+            <text x="578" y="226" data-in="m">Controlled</text>
+            <text x="578" y="240" data-in="m">environment</text>
+            <text x="578" y="270" data-in="m">Ambient music</text>
+            <text x="578" y="300" data-in="m">Ambient lighting</text>
+            <text x="350" y="270" data-in="smp">Relaxing</text>
+            <text x="350" y="298" data-in="smp">Can be open</text>
+            <text x="350" y="312" data-in="smp">to the public</text>
+            <text x="244" y="384" data-in="sp">Good place to</text>
+            <text x="244" y="400" data-in="sp">jam with a group</text>
+            <text x="350" y="478" data-in="p">Music</text>
+            <text x="350" y="504" data-in="p">Good acoustics</text>
+            <text x="350" y="530" data-in="p">Golden lighting</text>
+            <text x="350" y="556" data-in="p">Instruments</text>
+            <text class="nm" x="350" y="590" fill="#b5694a" data-in="p">Performing arts centre</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- massing -->
+  <div class="mass" data-mass>
+    <div class="mass-pin">
+      <div>
+        <p class="label b">Read the site &nbsp;&middot;&nbsp; massing</p>
+        <h3 class="sub" style="margin-top:14px">massing</h3>
+        <div class="mass-tabs" role="tablist" aria-label="Massing options">
+          <button type="button" class="is-on" data-i="0">A</button><button type="button" data-i="1">B</button><button type="button" data-i="2">C</button><button type="button" data-i="3"><span class="serif">final</span></button>
+        </div>
+        <div class="mass-text body">
+          <p class="is-on">I tested three ways to stack the three programs on the site. <strong>A</strong> wraps all three into one rounded drum: square on top, performing arts in the middle, the garden at its base.</p>
+          <p><strong>B</strong> sets the square down on the ground beside the building, stacks performing arts over the garden, and floats a shade roof above.</p>
+          <p><strong>C</strong> keeps the square on the ground and turns the shade roof into a narrow bar over the stack.</p>
+          <p>The <strong>final</strong> massing puts the theatre underground, the square at street level and the garden on the roof, so each one gets its own floor.</p>
+        </div>
+        <div class="mass-key"><span><i style="background:#b8cbbb;border:1.5px solid #4e7c66"></i>meditation / garden</span><span><i style="background:#ecd2c3;border:1.5px solid #b5694a"></i>performing arts</span><span><i style="background:#d6daf2;border:1.5px solid #2c46bf"></i>public square</span><span><i style="background:#e2ded6;border:1.5px solid #9a958c"></i>shade roof</span></div>
+      </div>
+      <div class="mass-stage">
+        <figure class="is-on" data-svg="assets/svg/bs-mass-a.svg"><img src="assets/svg/bs-mass-a.svg" alt="Massing A: three stacked rounded volumes, square on top, performing arts in the middle, garden at the base." loading="lazy"></figure>
+        <figure data-svg="assets/svg/bs-mass-b.svg"><img src="assets/svg/bs-mass-b.svg" alt="Massing B: square on the ground beside a garden block, performing arts above it and a floating shade roof." loading="lazy"></figure>
+        <figure data-svg="assets/svg/bs-mass-c.svg"><img src="assets/svg/bs-mass-c.svg" alt="Massing C: square on the ground beside a garden block with performing arts and a narrow shade bar on top." loading="lazy"></figure>
+        <figure data-svg="assets/svg/bs-mass-final.svg"><img src="assets/svg/bs-mass-final.svg" alt="Final massing: green roof on top, the public square at street level, the theatre below ground." loading="lazy"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 03 THE IDEA ════════════════════════════════════════ -->
+<section class="ch" id="idea" data-ch="idea">
+  <div class="wrap">
+    <div class="ch-head">
+      <p class="ch-num">03 &nbsp;&middot;&nbsp; The idea &nbsp;&middot;&nbsp; A5</p>
+      <h2 class="ch-title" data-lines>three states of mind</h2>
+      <div class="ch-lede body-l" data-reveal>
+        <p>Bay Square has three levels, each built for a state of mind. On the roof you are calm and alone. In the square you are open to strangers. In the theatre you are part of a crowd, all there for the same show.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="states" data-states>
+    <div class="states-pin">
+      <svg class="states-svg" viewBox="0 0 900 540" aria-label="Simplified section through Bay Square, people to scale: on the sloped roof people stand 20 feet apart, at street level 8 feet apart, and in the theatre below ground 3 feet apart.">
+        <defs>
+          <g id="pp"><rect x="-3.2" y="-30" width="6.4" height="22" rx="3" /><circle cx="0" cy="-35" r="4.2"/><rect x="-2.6" y="-10" width="2.2" height="10"/><rect x=".4" y="-10" width="2.2" height="10"/></g>
+          <g id="ps"><rect x="-3.2" y="-24" width="6.4" height="16" rx="3"/><circle cx="0" cy="-29" r="4.2"/><rect x="-3.2" y="-9" width="9" height="3"/></g>
+          <pattern id="earth" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,10" stroke="#b04a33" stroke-opacity=".25" stroke-width="1"/></pattern>
+        </defs>
+        <!-- closer arrow -->
+        <g data-closer>
+          <path d="M40,120 L40,486" stroke="#2c46bf" stroke-width="1.6"/>
+          <path d="M33,474 L40,490 L47,474" fill="none" stroke="#2c46bf" stroke-width="1.6"/>
+          <text transform="translate(28,300) rotate(-90)" font-size="11" letter-spacing="4" fill="#2c46bf" text-anchor="middle">CLOSER</text>
+        </g>
+        <!-- below ground -->
+        <g data-lv="2" class="lv">
+          <rect x="110" y="300" width="690" height="200" fill="url(#earth)"/>
+          <rect x="130" y="300" width="650" height="180" fill="#ecdccd" stroke="#1e1b18" stroke-width="3"/>
+          <path d="M150,370 L560,462 L560,480 L150,480 Z" fill="#c9a48c"/>
+          <rect x="640" y="452" width="130" height="28" fill="#a57d64"/>
+          <text x="705" y="446" font-size="11" text-anchor="middle" fill="#6f685e">stage</text>
+          <g fill="#1e1b18" data-people="below"></g>
+          <g data-dim="below" class="dim"><path d="M0,0" stroke="#2c46bf" stroke-width="1.5"/><text font-size="13" fill="#2c46bf" text-anchor="middle"></text></g>
+        </g>
+        <!-- street -->
+        <g data-lv="1" class="lv">
+          <polygon points="130,300 130,186 780,118 780,300" fill="#e7e5e0"/>
+          <path d="M70,300 L840,300" stroke="#1e1b18" stroke-width="3"/>
+          <ellipse cx="270" cy="296" rx="38" ry="9" fill="#9fb59a"/><rect x="232" y="288" width="76" height="12" fill="#c7d3c2"/>
+          <ellipse cx="600" cy="296" rx="38" ry="9" fill="#9fb59a"/><rect x="562" y="288" width="76" height="12" fill="#c7d3c2"/>
+          <text x="80" y="292" font-size="10" fill="#6f685e">street</text>
+          <g fill="#1e1b18" data-people="street"></g>
+          <g data-dim="street" class="dim"><path d="M0,0" stroke="#2c46bf" stroke-width="1.5"/><text font-size="13" fill="#2c46bf" text-anchor="middle"></text></g>
+        </g>
+        <!-- roof -->
+        <g data-lv="0" class="lv">
+          <polygon points="122,180 800,108 800,120 122,192" fill="#55704c"/>
+          <path d="M780,120 L780,300" stroke="#1e1b18" stroke-opacity=".35" stroke-width="1.5"/>
+          <path d="M130,191 L130,300" stroke="#1e1b18" stroke-opacity=".35" stroke-width="1.5"/>
+          <g fill="#1e1b18" data-people="roof"></g>
+          <g data-dim="roof" class="dim"><path d="M0,0" stroke="#2c46bf" stroke-width="1.5"/><text font-size="13" fill="#2c46bf" text-anchor="middle"></text></g>
+        </g>
+        <g font-size="10.5" letter-spacing="3" font-family="Cousine">
+          <text x="812" y="112" fill="#55704c">ROOF</text>
+          <text x="812" y="296" fill="#2c46bf">STREET</text>
+          <text x="812" y="420" fill="#b04a33">BELOW</text>
+        </g>
+        <text x="110" y="530" font-size="10" fill="#6f685e" font-family="Cousine">simplified section through Bay Square &middot; people to scale &middot; building not to scale</text>
+      </svg>
+      <div class="states-txt">
+        <div class="is-on"><p class="label" style="color:var(--green)">Roof</p><p class="serif">alone</p><p class="dist"><b class="num">20&prime;</b>public distance, apart</p><p class="body" style="margin-top:14px">A reader alone with twenty feet of grass. The most collected you will be all day.</p></div>
+        <div><p class="label b">Street level</p><p class="serif">among strangers</p><p class="dist"><b class="num">8&prime;</b>social distance, apart</p><p class="body" style="margin-top:14px">The square wraps around you and draws strangers into one shared room.</p></div>
+        <div><p class="label" style="color:var(--terra)">Below ground</p><p class="serif">together</p><p class="dist"><b class="num">3&prime;</b>personal distance, apart</p><p class="body" style="margin-top:14px">An armrest apart. In a full house the space decides for you.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="keep" data-reveal>
+      <p class="label">Keeping &nbsp;&middot;&nbsp; 02</p>
+      <p>bring people closer, one level at a time, toward a shared event</p>
+      <svg viewBox="0 0 1000 72" preserveAspectRatio="none" aria-hidden="true"><path d="M0,70 C60,66 40,8 120,6 L760,6 C860,6 900,60 1000,70"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 04 PROXEMICS ═══════════════════════════════════════ -->
+<section class="ch" id="proxemics" data-ch="proxemics">
+  <div class="wrap">
+    <div class="ch-head">
+      <p class="ch-num">04 &nbsp;&middot;&nbsp; Measure closeness &nbsp;&middot;&nbsp; A3</p>
+      <h2 class="ch-title" data-lines>proxemics</h2>
+    </div>
+
+    <div class="prox" style="margin-top:clamp(40px,6vh,72px)">
+      <div class="copy" data-reveal>
+        <div class="body-l"><p>Proxemics is the study of the space people keep between each other. The anthropologist Edward Hall measured four distances. How close people stand shows how they relate. We need all four: room to be alone, and someone close enough to touch.</p></div>
+        <ul class="prox-def" data-def>
+          <li data-z="0"><b>Intimate</b><span class="num">0 &ndash; 1&prime;6&Prime;</span><span>Hugging, whispering.</span></li>
+          <li data-z="1"><b>Personal</b><span class="num">1&prime;6&Prime; &ndash; 4&prime;</span><span>Talking with a friend.</span></li>
+          <li data-z="2"><b>Social</b><span class="num">4&prime; &ndash; 12&prime;</span><span>Talking with a stranger or a coworker.</span></li>
+          <li data-z="3"><b>Public</b><span class="num">12&prime; +</span><span>A speaker and a crowd.</span></li>
+        </ul>
+      </div>
+      <div class="rings" data-rings data-cursor="Move">
+        <svg viewBox="-280 -280 560 560" aria-label="Hall's four distances drawn to scale around one person: intimate to 1 foot 6, personal to 4 feet, social to 12 feet, public beyond.">
+          <circle class="f" data-f="3" r="250"/><circle class="f" data-f="2" r="120"/><circle class="f" data-f="1" r="40"/><circle class="f" data-f="0" r="15"/>
+          <circle class="r" r="250" stroke-dasharray="14 6 3 6"/><circle class="r" r="120" stroke-dasharray="10 6"/><circle class="r" r="40" stroke-dasharray="5 4"/><circle class="r" r="15" stroke-dasharray="2 3"/>
+          <circle r="5" fill="#1e1b18"/>
+          <g text-anchor="start"><text x="128" y="-110">SOCIAL &middot; 12&prime;</text><text x="200" y="-170">PUBLIC</text><text x="44" y="-40">PERSONAL &middot; 4&prime;</text></g>
+          <g class="probe" opacity="0"><path d="M0,0 L0,0" stroke="#2c46bf" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/><circle r="6" fill="#2c46bf"/></g>
+        </svg>
+        <p class="rings-read" data-read>to scale around one person &middot; move to measure</p>
+      </div>
+    </div>
+
+    <div class="levels" data-levels>
+      <p class="label b">By level &nbsp;&middot;&nbsp; how far apart people are</p>
+      <h3 class="sub" style="margin:14px 0 18px">by level</h3>
+      <div class="body" style="margin-bottom:34px"><p>Each chart lists the situations on one level and the distance between the people in them. The distance shrinks as you go down, from a reader alone with twenty feet of grass on the roof to an armrest in the theatre. The numbers are the same numbers drawn on the plans.</p></div>
+      <div class="lv-tabs" role="tablist">
+        <button type="button" role="tab" class="is-on" data-lv="roof" style="--lv:var(--green)">Roof<small>meditation &middot; public</small></button>
+        <button type="button" role="tab" data-lv="square" style="--lv:var(--blue)">Square<small>ground &middot; social</small></button>
+        <button type="button" role="tab" data-lv="theatre" style="--lv:var(--terra)">Theatre<small>below &middot; personal</small></button>
+      </div>
+      <div class="lv-chart" data-lvchart></div>
+      <p class="lv-who" data-who></p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="keep" data-reveal>
+      <p class="label">Keeping &nbsp;&middot;&nbsp; 03 &nbsp;+&nbsp; 04</p>
+      <p>we need public space and intimate distance; program shaped by proxemics builds a community</p>
+      <svg viewBox="0 0 1000 72" preserveAspectRatio="none" aria-hidden="true"><path d="M0,70 C60,66 40,8 120,6 L760,6 C860,6 900,60 1000,70"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 05 PROPOSE ═════════════════════════════════════════ -->
+<section class="ch" id="propose" data-ch="propose">
+  <div class="wrap">
+    <div class="ch-head">
+      <p class="ch-num">05 &nbsp;&middot;&nbsp; Propose &nbsp;&middot;&nbsp; A5</p>
+      <h2 class="ch-title" data-lines>bay square</h2>
+      <div class="ch-lede body-l" data-reveal>
+        <p>A building with an open public lobby at street level, a green roof above and a theatre below, built for the students, tourists and locals who pass the corner, to bring the community together.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="axo" data-axo>
+    <div class="axo-pin">
+      <div>
+        <p class="label b">fig. 06 &nbsp;&middot;&nbsp; exploded axonometric</p>
+        <div class="body" style="margin-top:18px"><p>Each level lifted apart to show what is on it. An elevator runs from the theatre to the roof; the descent from the square to the theatre runs down the west wall.</p></div>
+        <ul class="key" style="margin-top:26px">
+          <li><i style="border-color:#55704c"></i>Green roof &middot; light wells &middot; glass rail</li>
+          <li><i style="border-color:var(--blue)"></i>Lobby + public square &middot; &plusmn;0&prime;-0&Prime;</li>
+          <li><i style="border-color:var(--terra)"></i>Theatre &middot; &minus;21&prime;-11&Prime;</li>
+        </ul>
+      </div>
+      <div class="axo-dwg sheet" data-svg="assets/svg/bs-axo.svg" data-inspect="Exploded axonometric · not to scale"><img src="assets/svg/bs-axo.svg" alt="Exploded axonometric of Bay Square: the green roof with five circular light wells on top, the glass lobby and public square in the middle, and the theatre with curved rows of seats at the bottom, linked by an elevator." loading="lazy"></div>
+    </div>
+  </div>
+
+  <div class="plans" data-plans>
+    <div class="plans-pin">
+      <div>
+        <p class="label b">Plans &nbsp;&middot;&nbsp; descending</p>
+        <div class="plan-nav" role="tablist" aria-label="Levels">
+          <button type="button" class="is-on" data-i="0"><span class="label">07 &middot; green roof</span><span class="serif">Roof plan</span></button>
+          <button type="button" data-i="1"><span class="label">06 &middot; 502 W Bay St</span><span class="serif">Ground floor</span></button>
+          <button type="button" data-i="2"><span class="label">05 &middot; &minus;21&prime;-11&Prime;</span><span class="serif">Theatre level</span></button>
+        </div>
+        <div class="plan-copy body">
+          <div class="is-on"><p>A sloped green roof. Five apertures let daylight down into the lobby. A glass railing runs around the whole edge.</p><p class="lv-who" style="margin:0"><b>WHO IT&rsquo;S FOR</b>Anyone after a quiet moment, whether a student, a local or a tourist.</p></div>
+          <div><p>The concession stand serves the lobby and opens onto Bay St, bringing foot traffic to a street that is just cars. Round planters with seating sit under the apertures. A stair along the west wall leads down to the theatre. Behind, a green wall passage stays open to the public. Main entry on MLK, second entry on Indian St.</p><p class="lv-who" style="margin:0"><b>WHO IT&rsquo;S FOR</b>Tourists off River Street, locals on Bay Street and students between classes.</p></div>
+          <div><p>21 feet below ground. 306 seats on curved rows. A second exit stair rises to a glass box on the Bay St plaza.</p><p class="lv-who" style="margin:0"><b>WHO IT&rsquo;S FOR</b>Students, locals and touring visitors who come for a show.</p></div>
+        </div>
+        <p class="plan-hint">Circled numbers = chart rows above &nbsp;&middot;&nbsp; click a plan to inspect</p>
+      </div>
+      <div class="plans-stage">
+        <div class="sheet is-on" data-svg="assets/svg/bs-plan-roof.svg" data-inspect="Roof plan · 3/64&quot; = 1'-0&quot;"><img src="assets/svg/bs-plan-roof.svg" alt="Roof plan: a sloped green roof on an irregular five-sided footprint with five circular light wells and louvres, stepping stones between them, a glass guardrail at the edge and the elevator in the south-west corner. Proxemic situations are circled and numbered." loading="lazy"></div>
+        <div class="sheet" data-svg="assets/svg/bs-plan-ground.svg" data-inspect="Ground floor / site plan · 3/64&quot; = 1'-0&quot;"><img src="assets/svg/bs-plan-ground.svg" alt="Ground floor and site plan: a glazed lobby between Indian Street, MLK Jr Blvd and West Bay Street, with round planter seating under the light wells, concessions on Bay Street, a stair down to the theatre on the west wall, a green wall passage behind, and the main entry on MLK. Section lines A and B cross the plan." loading="lazy"></div>
+        <div class="sheet" data-svg="assets/svg/bs-plan-theatre.svg" data-inspect="Theatre level plan · 3/64&quot; = 1'-0&quot;"><img src="assets/svg/bs-plan-theatre.svg" alt="Theatre level plan 21 feet 11 below grade: curved rows of seats facing a stage with backstage behind, an audience corridor and stair up to the lobby on the west, wheelchair positions at the front, audience toilets, the elevator, and exit stair B rising to the Bay Street plaza." loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section sections">
+    <div class="wrap">
+      <p class="label b">Sections</p>
+      <h3 class="sub" style="margin-top:14px">light down, people down</h3>
+      <div class="sheet" data-svg="assets/svg/bs-section-a.svg" data-inspect="Section A · north–south · 5/64&quot; = 1'-0&quot;" data-reveal><img src="assets/svg/bs-section-a.svg" alt="Section A, north to south: the sloped green roof with louvred light wells over the lobby, planters and people at street level, and the raked theatre 21 feet 11 below grade with sightlines, field of vision and voice reflections drawn from the stage." loading="lazy"></div>
+      <div class="cap"><span class="label">fig. 10 &middot; Section A &middot; north&ndash;south. Light from the roof apertures reaches the lobby; the theatre is 21&prime;-11&Prime; below the street.</span></div>
+      <div class="sec-tools" role="group" aria-label="Section A layers" data-sectools>
+        <button type="button" aria-pressed="false" data-mode="voice">Voice + reflection</button>
+        <button type="button" aria-pressed="false" data-mode="sight">Sightlines + field of vision</button>
+        <button type="button" aria-pressed="false" data-mode="light">Daylight</button>
+      </div>
+      <div class="sheet" style="margin-top:clamp(64px,10vh,120px)" data-svg="assets/svg/bs-section-b.svg" data-inspect="Section B · east–west · 5/64&quot; = 1'-0&quot;" data-reveal><img src="assets/svg/bs-section-b.svg" alt="Section B, east to west, cut through the elevator that runs from the theatre to the roof: the green wall passage and stair on the west, the lobby with light falling through the apertures, and the seating rows of the theatre below." loading="lazy"></div>
+      <div class="cap"><span class="label">fig. 11 &middot; Section B &middot; east&ndash;west, through the elevator that runs from the theatre to the roof.</span></div>
+    </div>
+  </div>
+
+  <div class="day" data-day>
+    <div class="day-pin">
+      <div class="day-top">
+        <div>
+          <p class="label b">fig. 12 &nbsp;&middot;&nbsp; one day in the building &nbsp;&middot;&nbsp; 8am to 1am</p>
+          <p class="day-clock num"><span data-dclock>8:00</span><small data-dap> am</small></p>
+        </div>
+        <p class="day-say" data-dsay>The square changes through the day. In the morning it is a place to work.</p>
+      </div>
+      <svg class="day-svg" viewBox="0 -6 118 52" aria-label="Section diagram of Bay Square across one day: each dot is a group of people moving between the roof, the square and the theatre." data-dsvg></svg>
+      <div class="day-scale" data-dscale></div>
+    </div>
+  </div>
+
+  <div class="walk" data-walk>
+    <div class="walk-pin">
+      <div class="walk-bar" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+      <div class="walk-track">
+        <figure class="walk-panel" style="margin:0"><img src="images/bay/exterior.webp" alt="Exterior render: the glass square at the corner, people crossing toward the entry under the green roof." loading="lazy" decoding="async"><div class="walk-cap"><span class="lvl">Street &middot; outside</span><div><p class="label">fig. 13 &middot; Outside</p><p class="serif">The square is glass, so you can see in before you decide to go in.</p></div></div></figure>
+        <figure class="walk-panel" style="margin:0"><img src="images/bay/roof.webp" alt="Render of the green roof from above: people spread out across the grass between circular light wells and stepping stones." loading="lazy" decoding="async"><div class="walk-cap"><span class="lvl">Roof &middot; alone</span><div><p class="label">fig. 14 &middot; The roof</p><p class="serif">People spread out across the grass, far apart.</p></div></div></figure>
+        <figure class="walk-panel" style="margin:0"><img src="images/bay/lobby.webp" alt="Lobby render: warm red floor, round planters with seating under glowing circular apertures, two people sitting side by side on a planter edge." loading="lazy" decoding="async"><div class="walk-cap"><span class="lvl">Square &middot; among strangers</span><div><p class="label">fig. 15 &middot; The lobby</p><p class="serif">People sit on the planter edges, side by side, not face to face.</p></div></div></figure>
+        <figure class="walk-panel" style="margin:0"><img src="images/bay/theatre.webp" alt="Theatre render: curved rows of a full audience under a wood-slat ceiling, facing a lit stage and red curtain." loading="lazy" decoding="async"><div class="walk-cap"><span class="lvl">Below &middot; together</span><div><p class="label">fig. 16 &middot; The theatre</p><p class="serif">Everyone close together, facing the same stage.</p></div></div></figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="wrap">
+      <div class="grid-12">
+        <div style="grid-column:1/span 5" data-reveal>
+          <p class="label b">Model</p>
+          <h3 class="sub" style="margin-top:14px">model</h3>
+        </div>
+        <div class="body" style="grid-column:7/span 6" data-reveal><p>The model lifts apart in layers, so you can look into each level at eye height, read the sections in three dimensions, and study how light comes in through the apertures.</p></div>
+      </div>
+      <div class="model-grid">
+        <figure data-reveal><div class="media" data-zoom="1.12"><img src="images/bay/model-1.webp" alt="Model photograph at eye height in the lobby, out of focus planters in the foreground." loading="lazy" decoding="async"></div><figcaption><b>17</b>Lobby at eye height.</figcaption></figure>
+        <figure data-reveal style="--d:.1s"><div class="media" data-zoom="1.12"><img src="images/bay/model-2.webp" alt="Model roof plate with five circular apertures cut through it." loading="lazy" decoding="async"></div><figcaption><b>18</b>Roof, with the five apertures.</figcaption></figure>
+        <figure data-reveal><div class="media" data-zoom="1.12"><img src="images/bay/model-3.webp" alt="Model ground floor with round planters and seats." loading="lazy" decoding="async"></div><figcaption><b>19</b>Ground floor: planters and seats.</figcaption></figure>
+        <figure data-reveal style="--d:.08s"><div class="media" data-zoom="1.12"><img src="images/bay/model-4.webp" alt="Model theatre level with curved rows." loading="lazy" decoding="async"></div><figcaption><b>20</b>Theatre: the curved rows.</figcaption></figure>
+        <figure data-reveal style="--d:.16s"><div class="media" data-zoom="1.12"><img src="images/bay/model-5.webp" alt="Model theatre ceiling made of wood slats." loading="lazy" decoding="async"></div><figcaption><b>21</b>Theatre ceiling: wood slats.</figcaption></figure>
+        <figure data-reveal><div class="media" data-zoom="1.12"><img src="images/bay/model-6.webp" alt="Light study model: louvred circular apertures beside the dark model base." loading="lazy" decoding="async"></div><figcaption><b>22</b>Light study: louvered apertures.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 06 CARRY FORWARD ═══════════════════════════════════ -->
+<section class="ch" id="keep" data-ch="keep">
+  <div class="wrap">
+    <div class="ch-head">
+      <p class="ch-num">06 &nbsp;&middot;&nbsp; Carry forward</p>
+      <h2 class="ch-title" data-lines>what i am keeping</h2>
+      <div class="ch-lede body-l" data-reveal>
+        <p>On River Street, one boat at 6:22pm brought everyone to the edge at once. Bay Square builds on that: it starts you at a distance and brings you closer level by level, until a shared show turns strangers into a community.</p>
+      </div>
+    </div>
+    <ol class="keeps">
+      <li data-reveal><p class="label">01 &middot; River Street</p><p class="serif">one moment can bring everyone together</p></li>
+      <li data-reveal><p class="label">02 &middot; The idea</p><p class="serif">bring people closer, one level at a time, toward a shared event</p></li>
+      <li data-reveal><p class="label">03 &middot; Proxemics</p><p class="serif">we need public space and intimate distance</p></li>
+      <li data-reveal><p class="label">04 &middot; By level</p><p class="serif">program shaped by proxemics builds a community</p></li>
+    </ol>
+    <div class="open-q" data-reveal>
+      <div><p class="label b">What I still want to know</p><p class="serif" style="margin-top:12px">If the theatre spread people out instead of packing them close, would they still leave feeling like a community?</p></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="wrap">
+      <p class="label b">From the studio wall</p>
+      <h3 class="sub" style="margin-top:14px">earlier submissions</h3>
+      <div class="body" style="margin-top:18px"><p>The working boards behind the book: the A1 observation protocol, the A2 site, program and massing studies, the first proxemic ground floor and the printed louvre model, its profile cut to admit winter sun and hold out summer sun.</p></div>
+      <div class="model-grid archive">
+        <figure data-reveal><div class="media" data-inspect="A1 · observation protocol" style="aspect-ratio:1553/2400"><img src="images/renders/s310-a01.webp" alt="A1 board: behavioural mapping, activity notation and counts over five evenings on River Street." loading="lazy" decoding="async"></div><figcaption><b>A1</b>Observation protocol</figcaption></figure>
+        <figure data-reveal style="--d:.08s"><div class="media" data-inspect="A2 · site and program" style="aspect-ratio:1553/2400"><img src="images/renders/s310-a02-site.webp" alt="A2 board: context and foot-path map, foot traffic, sun path and site observations." loading="lazy" decoding="async"></div><figcaption><b>A2</b>Site and program</figcaption></figure>
+        <figure data-reveal style="--d:.16s"><div class="media" data-inspect="A2 · massing iterations" style="aspect-ratio:1553/2400"><img src="images/renders/s310-a02-mass.webp" alt="A2 board: program hypotheses, three massing studies and an occupation model across a day." loading="lazy" decoding="async"></div><figcaption><b>A2</b>Massing iterations</figcaption></figure>
+        <figure data-reveal><div class="media" data-inspect="A3 · first proxemic ground floor" style="aspect-ratio:2400/1801"><img src="images/renders/s310-plan.webp" alt="A3 ground floor plan with proxemic situations and zoning." loading="lazy" decoding="async"></div><figcaption><b>A3</b>First proxemic ground floor</figcaption></figure>
+        <figure data-reveal style="--d:.1s"><div class="media" data-inspect="Printed louvre model" style="aspect-ratio:1700/1647"><img src="images/renders/s310-model.webp" alt="Printed louvre model with a dial that steps through months and hours." loading="lazy" decoding="async"></div><figcaption><b>Study</b>Printed louvre model</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="finale">
+    <svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0,190 C140,190 260,150 400,150 C560,150 700,170 820,120 C900,88 900,40 930,34 C958,28 966,52 950,58 C936,62 930,48 940,40"/></svg>
+    <div>
+      <p class="serif">come alone,</p>
+      <p class="sm">and leave as part of Savannah.</p>
+      <p class="label" style="margin-top:34px">Arav Jivani &nbsp;&middot;&nbsp; ARCH 310 &nbsp;&middot;&nbsp; Fall 2026</p>
+      <div class="files">
+        <a class="btn" href="https://drive.google.com/file/d/1kaKv3BS3FVZkNpkCkTVvWFosamzBJnAV/view?usp=sharing" target="_blank" rel="noopener">The book &middot; PDF <span class="ar">&nearr;</span></a>
+        <a class="btn" href="https://drive.google.com/file/d/1h22JV35gRLA_vFikavEvHhxOnxweqGJM/view?usp=sharing" target="_blank" rel="noopener">The board &middot; 24&times;36 PDF <span class="ar">&nearr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<a class="next" href="meditation.html" data-cursor="Next">
+  <div class="media"><img src="images/meditation-hero.webp" alt="" loading="lazy" decoding="async"></div>
+  <div class="next-copy"><p class="label">Next project &nbsp;&middot;&nbsp; 02</p><p class="h-xl">The House of Meditation <span class="next-arrow">&rarr;</span></p></div>
+</a>
+</main>

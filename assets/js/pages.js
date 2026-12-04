@@ -1,4 +1,4 @@
-/* Monolith reel, archviz cycle, work-index preview. */
+/* Monolith reel and its clips, work-index preview. */
 (function () {
   function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
   Site.ready(function (S) {
@@ -14,15 +14,12 @@
       if (tm) v.addEventListener('timeupdate', function () { var t = Math.floor(v.currentTime); tm.textContent = '00:' + (t < 10 ? '0' : '') + t; });
       if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { if (!S.rm) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } } else v.pause(); }); }, { threshold: .2 }).observe(v);
     });
-    /* archviz: wireframe → viewport → render */
-    $$('[data-cycle]').forEach(function (c) {
-      var imgs = $$('img', c), steps = $$('.mn-steps b', c), i = 0, timer = null;
-      function go(k) { i = k % imgs.length; imgs.forEach(function (im, j) { im.classList.toggle('is-on', j === i); }); steps.forEach(function (b, j) { b.classList.toggle('is-on', j === i); }); }
-      go(0);
-      if (S.rm) return;
-      function start() { if (!timer) timer = setInterval(function () { go(i + 1); }, 1500); }
-      function stop() { clearInterval(timer); timer = null; }
-      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? start() : stop(); }); }, { threshold: .4 }).observe(c);
+    /* clips from the reel: play while on screen, rest when not */
+    $$('video[data-inview]').forEach(function (v) {
+      if (!('IntersectionObserver' in window)) { v.preload = 'auto'; v.autoplay = true; return; }
+      new IntersectionObserver(function (es) { es.forEach(function (e) {
+        if (e.isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+      }); }, { threshold: .15, rootMargin: '200px 0px' }).observe(v);
     });
     /* work index: a picture that follows the pointer */
     var fl = document.querySelector('.ix-float');

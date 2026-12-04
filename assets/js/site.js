@@ -273,12 +273,6 @@
   /* ── scrubbed primitives ──────────────────────────────────── */
   function initScrub() {
     if (!hasGSAP || RM) return;
-    document.querySelectorAll('[data-zoom]').forEach(function (m) {
-      var img = m.querySelector('img,video');
-      if (!img) return;
-      var from = parseFloat(m.dataset.zoom) || 1.18;
-      gsap.fromTo(img, { scale: from }, { scale: 1, ease: 'none', scrollTrigger: { trigger: m, start: 'top bottom', end: 'bottom top', scrub: 1 } });
-    });
     document.querySelectorAll('[data-parallax]').forEach(function (el) {
       var a = parseFloat(el.dataset.parallax) || .15;
       gsap.fromTo(el, { yPercent: -a * 50 }, { yPercent: a * 50, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: 1 } });

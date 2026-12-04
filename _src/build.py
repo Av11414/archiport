@@ -3,7 +3,7 @@ Source pages live next to this file; output goes to the repo root."""
 import re, os, sys
 SRC = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(SRC)
-V = '20261204f'
+V = '20261204g'
 
 def mark(cls='', tag='span', track=False, text='Arav Jivani'):
     t = ' data-track' if track else ''

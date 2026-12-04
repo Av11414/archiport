@@ -3,7 +3,7 @@ Source pages live next to this file; output goes to the repo root."""
 import re, os, sys
 SRC = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(SRC)
-V = '20261204b'
+V = '20261204c'
 
 def mark(cls='', tag='span', track=False, text='Arav Jivani'):
     t = ' data-track' if track else ''
@@ -32,7 +32,7 @@ def head(title, desc, theme, css_extra='', og_img='images/bay/exterior-sm.webp',
 <link rel="preload" href="assets/fonts/courier-prime-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fira-code.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v={V}">{extra}
-<script>(function(d){{d.className=d.className.replace('no-js','js')+(matchMedia('(prefers-reduced-motion: reduce)').matches?' rm':'')}})(document.documentElement)</script>
+<script>(function(d){{d.className=d.className.replace('no-js','js')}})(document.documentElement)</script>
 </head>'''
 
 LINKS = [('portfolio.html', 'Work'), ('monolith.html', 'Monolith'), ('about.html', 'About'), ('resume.html', 'Resume')]

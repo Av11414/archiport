@@ -8,7 +8,10 @@
   'use strict';
 
   var doc = document.documentElement;
-  var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Motion is the content here, so Reduce Motion only calms the smooth-scroll
+  // inertia; every animation still plays.
+  var CALM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var RM = false;
   var FINE = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var hasGSAP = !!(window.gsap && window.ScrollTrigger);
   var queue = [], booted = false;
@@ -23,7 +26,7 @@
 
   /* ── smooth scroll ─────────────────────────────────────────── */
   function initScroll() {
-    if (RM || !window.Lenis || !hasGSAP) return;
+    if (CALM || !window.Lenis || !hasGSAP) return;
     var lenis = new Lenis({ duration: 1.05, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true });
     Site.lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
@@ -230,9 +233,32 @@
     });
   }
 
+  /* ── split a heading into masked letters ───────────────────── */
+  function initLetters() {
+    document.querySelectorAll('[data-letters]').forEach(function (el) {
+      var i = 0;
+      el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+      (function walk(n) {
+        [].slice.call(n.childNodes).forEach(function (c) {
+          if (c.nodeType === 3) {
+            var f = document.createDocumentFragment();
+            c.textContent.split(/(\s+)/).forEach(function (w) {
+              if (!w) return;
+              if (/^\s+$/.test(w)) { f.appendChild(document.createTextNode(' ')); return; }
+              var ln = document.createElement('span'); ln.className = 'ln'; ln.setAttribute('aria-hidden', 'true');
+              w.split('').forEach(function (ch) { var s = document.createElement('span'); s.className = 'ch'; s.style.setProperty('--i', i++); s.textContent = ch; ln.appendChild(s); });
+              f.appendChild(ln);
+            });
+            c.parentNode.replaceChild(f, c);
+          } else if (c.nodeType === 1) walk(c);
+        });
+      })(el);
+    });
+  }
+
   /* ── reveal: reversible, in both directions ──────────────── */
   function initReveal() {
-    var els = document.querySelectorAll('[data-reveal],[data-lines]');
+    var els = document.querySelectorAll('[data-reveal],[data-lines],[data-letters]');
     if (!('IntersectionObserver' in window) || RM) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
     var io = new IntersectionObserver(function (en) {
       en.forEach(function (e) {
@@ -257,8 +283,10 @@
       gsap.fromTo(el, { yPercent: -a * 50 }, { yPercent: a * 50, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: 1 } });
     });
     document.querySelectorAll('[data-hero-zoom]').forEach(function (h) {
-      var img = h.querySelector('img');
-      gsap.fromTo(img, { scale: 1.08 }, { scale: 1, duration: 2.4, ease: 'power3.out' });
+      var img = h.querySelector('img'), media = h.querySelector('.media');
+      // arrives out of the dark, then shrinks into a frame as you leave
+      gsap.fromTo(img, { scale: 1.28, filter: 'brightness(.3)' }, { scale: 1, filter: 'brightness(1)', duration: 2.8, ease: 'power3.out', clearProps: 'filter' });
+      if (media) gsap.fromTo(media, { clipPath: 'inset(0% 0% 0% 0% round 0px)' }, { clipPath: 'inset(10% 6% 10% 6% round 28px)', ease: 'none', scrollTrigger: { trigger: h, start: 'top top', end: '75% top', scrub: true } });
       gsap.to(img, { yPercent: 12, ease: 'none', scrollTrigger: { trigger: h, start: 'top top', end: 'bottom top', scrub: true } });
       var copy = h.querySelector('[data-hero-copy]');
       if (copy) gsap.to(copy, { opacity: 0, y: -40, ease: 'none', scrollTrigger: { trigger: h, start: 'top top', end: '60% top', scrub: true } });
@@ -437,6 +465,7 @@
     initNav();
     initCursor();
     initMarks();
+    initLetters();
     initLines();
     initReveal();
     initCounts();

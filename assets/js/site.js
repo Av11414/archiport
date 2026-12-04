@@ -11,11 +11,11 @@
   var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FINE = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var hasGSAP = !!(window.gsap && window.ScrollTrigger);
-  var queue = [];
+  var queue = [], booted = false;
 
   var Site = window.Site = {
     rm: RM, fine: FINE, lenis: null,
-    ready: function (fn) { queue.push(fn); },
+    ready: function (fn) { if (booted) { try { fn(Site); } catch (e) { console.error(e); } } else queue.push(fn); },
     gsap: window.gsap, ST: window.ScrollTrigger
   };
 
@@ -56,14 +56,71 @@
 
     var btn = nav.querySelector('.nav-toggle');
     var menu = document.querySelector('.menu');
-    if (btn && menu) btn.addEventListener('click', function () {
-      var open = !menu.classList.contains('is-open');
+    function setMenu(open, kb) {
       menu.classList.toggle('is-open', open);
+      menu.setAttribute('aria-hidden', !open);
       document.body.classList.toggle('menu-open', open);
       btn.setAttribute('aria-expanded', open);
-      btn.textContent = open ? 'Close' : 'Menu';
+      btn.querySelector('.nt-l').textContent = open ? 'Close' : 'Index';
       if (Site.lenis) open ? Site.lenis.stop() : Site.lenis.start();
-    });
+      if (open && kb) { var f = menu.querySelector('.menu-work a'); if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, 400); }
+      else if (!open && kb) btn.focus({ preventScroll: true });
+    }
+    if (btn && menu) {
+      btn.addEventListener('click', function (e) { setMenu(!menu.classList.contains('is-open'), e.detail === 0); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('is-open')) setMenu(false, true); });
+      // hover preview: each project wipes up over the last
+      var list = menu.querySelector('.menu-work'), imgs = menu.querySelectorAll('.mp-frame img'), cap = menu.querySelector('.mp-cap'), cur = -1;
+      function show(i, a) {
+        if (i === cur) return;
+        imgs.forEach(function (im, k) { im.classList.toggle('was-on', k === cur); im.classList.toggle('is-on', k === i); });
+        cur = i; if (cap) cap.textContent = a ? a.querySelector('.mi-m').textContent : '';
+      }
+      menu.querySelectorAll('.menu-work a').forEach(function (a) {
+        var i = +a.dataset.prev;
+        a.addEventListener('pointerenter', function () { list.classList.add('is-hover'); show(i, a); });
+        a.addEventListener('focus', function () { show(i, a); });
+      });
+      list.addEventListener('pointerleave', function () { list.classList.remove('is-hover'); });
+      var here = menu.querySelector('.menu-work a[aria-current]') || menu.querySelector('.menu-work a');
+      if (here) show(+here.dataset.prev, here);
+      // local time in Savannah
+      var clk = menu.querySelector('[data-clock]');
+      if (clk) {
+        var tick = function () {
+          try { clk.textContent = 'Savannah, GA · ' + new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }); } catch (e) {}
+        };
+        tick(); setInterval(tick, 30000);
+      }
+    }
+
+    // where am I: chapter label in the bar follows the reader
+    var where = nav.querySelector('.nav-where'), wc = where && where.querySelector('.nw-c');
+    if (where && 'IntersectionObserver' in window) {
+      var marks = [];
+      document.querySelectorAll('.rail a[data-ch]').forEach(function (a) {
+        var el = document.getElementById(a.dataset.ch), sp = a.querySelector('span');
+        if (el && sp) marks.push([el, sp.textContent.replace(/\s+/g, ' ').trim()]);
+      });
+      document.querySelectorAll('[data-where]').forEach(function (el) { marks.push([el, el.dataset.where]); });
+      var shown = '';
+      function setWhere(t) {
+        if (t === shown) return; shown = t;
+        var old = wc.querySelector('i:not(.out)'), n = document.createElement('i');
+        n.textContent = t; n.className = 'in'; wc.appendChild(n);
+        where.classList.toggle('has-c', !!t);
+        requestAnimationFrame(function () { requestAnimationFrame(function () { n.className = ''; if (old) old.className = 'out'; }); });
+        setTimeout(function () { if (old && old.parentNode) old.parentNode.removeChild(old); }, 800);
+      }
+      if (marks.length) {
+        var pick = function () {
+          var t = '', mid = innerHeight * .4;
+          marks.forEach(function (m) { if (m[0].getBoundingClientRect().top < mid) t = m[1]; });
+          setWhere(t);
+        };
+        addEventListener('scroll', pick, { passive: true }); pick();
+      }
+    }
 
     var bar = document.querySelector('.progress');
     if (bar) window.addEventListener('scroll', function () {
@@ -387,10 +444,12 @@
     initSVG().then(function () {
       initInspector();
       initScrub();
+      booted = true;
       queue.forEach(function (fn) { try { fn(Site); } catch (e) { console.error(e); } });
       if (hasGSAP) { ScrollTrigger.refresh(); }
       (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { if (hasGSAP) ScrollTrigger.refresh(); });
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  // page scripts load after this one (all deferred): boot once they have queued
+  if (document.readyState === 'complete') boot(); else document.addEventListener('DOMContentLoaded', boot);
 })();

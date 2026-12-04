@@ -111,10 +111,9 @@
 /* ── 01 observe ─────────────────────────────────────────────── */
 .river { position: relative; height: 320vh; margin-top: clamp(64px, 10vh, 120px); }
 .river-pin { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 64px); padding: var(--nav-h) var(--pad) 24px; overflow: hidden; }
-.river-media { position: relative; overflow: hidden; aspect-ratio: 16 / 10; max-height: calc(100svh - var(--nav-h) - 48px); margin: 0; background: #f2ede3; border-radius: 4px; box-shadow: 0 30px 80px -40px rgba(30, 27, 24, .45); }
-.river-media canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.river-media figcaption { position: absolute; right: 12px; bottom: 8px; font-family: var(--data); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; color: rgba(30,27,24,.5); }
-@media (max-width: 720px) { .river-media figcaption { display: none; } }
+.river-media { margin: 0; }
+.river-media img { display: block; width: 100%; height: auto; aspect-ratio: 2550 / 1169; background: #dfe7ea; box-shadow: 0 30px 80px -40px rgba(30, 27, 24, .45); }
+.river-media figcaption { margin-top: 12px; font-family: var(--data); font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
 .river-steps { position: relative; height: 62vh; }
 .river-step { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; opacity: 0; transform: translateY(24px); transition: opacity .6s var(--ease), transform .8s var(--ease); }
 .river-step.is-on { opacity: 1; transform: none; }
@@ -130,7 +129,6 @@
 .no-js .river-step, .rm .river-step { position: relative; opacity: 1; transform: none; margin-bottom: 32px; }
 @media (max-width: 900px) {
   .river-pin { grid-template-columns: 1fr; align-content: center; gap: 22px; }
-  .river-media { aspect-ratio: 4 / 3; max-height: 46svh; }
   .river-steps { height: 36svh; }
   .river-step { justify-content: flex-start; }
   .river-step .big { font-size: clamp(56px, 9svh, 72px); }
@@ -477,7 +475,6 @@
 /* short phones (iPhone SE and the like): pinned scenes must still fit */
 @media (max-width: 900px) and (max-height: 760px) {
   .river-pin { gap: 14px; }
-  .river-media { max-height: 36svh; }
   .river-steps { height: 42svh; }
   .river-step .big { font-size: 50px; }
   .river-step .zone-meter { margin: 10px 0 6px; }

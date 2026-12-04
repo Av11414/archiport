@@ -175,7 +175,7 @@
 @media (max-width: 720px) { .boat-hud { grid-template-columns: auto 1fr; height: auto; top: calc(var(--nav-h) + 4px); } .boat-cap { grid-column: 1 / -1; grid-row: 2; font-size: 17px; height: 4.4em; } }
 
 .boat-key { position: absolute; right: var(--pad); bottom: 14px; font-family: var(--data); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); text-align: right; line-height: 2; }
-.boat-key i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; }
+.boat-key .pk { display: inline-block; width: 18px; height: 13px; margin-right: 8px; vertical-align: -2px; }
 .no-js .boat, .rm .boat { height: 100svh; }
 
 /* alone */
@@ -301,7 +301,7 @@
 .rings circle.r { fill: none; stroke: var(--blue); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
 .rings circle.f { fill: var(--blue); fill-opacity: 0; transition: fill-opacity .35s; }
 .rings circle.f.is-on { fill-opacity: .08; }
-.rings text { font-family: var(--data); font-size: 11px; fill: var(--blue); letter-spacing: .12em; }
+.rings text { font-family: var(--data); font-size: 10px; fill: var(--blue); letter-spacing: .12em; paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
 .rings .probe { pointer-events: none; transition: opacity .3s; }
 .rings-read { position: absolute; left: 0; bottom: -8px; font-family: var(--data); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 .rings-read b { color: var(--blue); font-weight: 400; }
@@ -332,12 +332,13 @@
 .lv-stem::before { left: -5px; } .lv-stem::after { right: -5px; }
 .lv-lab { position: absolute; top: 50%; transform: translateY(-50%); left: calc(var(--w) + 14px); font-family: var(--data); font-size: 12.5px; color: var(--fg); white-space: nowrap; transition: left 1s var(--ease); }
 .lv-lab em { font-style: normal; color: var(--muted); margin-left: 10px; font-size: 11px; }
-.lv-lab.flip { left: auto; right: calc(100% - var(--w) + 14px); }
+.lv-lab.flip { left: auto; right: calc(100% - var(--w) - 4px); transform: translateY(-145%); }
 .lv-row:hover .lv-lab { color: var(--blue); }
 .lv-who { margin-top: 26px; font-family: var(--data); font-size: 12.5px; }
 .lv-who b { color: var(--blue); font-weight: 400; letter-spacing: .2em; font-size: 10.5px; margin-right: 12px; }
 @media (max-width: 700px) {
   .lv-lab { font-size: 10.5px; } .lv-lab em { display: none; }
+  .lv-plot + .lv-axis .lv-ticks span:nth-child(2), .lv-axis + .lv-axis .lv-ticks span:nth-child(-n+2) { display: none; }
   .lv-tabs button { padding: 12px 12px; }
 }
 
@@ -375,7 +376,10 @@
   .plan-nav { flex-direction: row; border-left: 0; border-bottom: 1.5px dashed rgba(44,70,191,.35); margin: 10px 0; }
   .plan-nav button { flex: 1; padding: 8px 0; } .plan-nav button::before { display: none; }
   .plan-nav .label { display: none; }
-  .plan-copy { min-height: 13em; font-size: 13px; }
+  .plan-copy { min-height: 0; font-size: 12px; line-height: 1.6; }
+  .plan-hint { display: none; }
+  .plans-stage { height: 40svh; }
+  .plan-nav button .serif { font-size: 20px; }
 }
 
 .sections .sheet { margin-top: clamp(40px, 6vh, 64px); }
@@ -391,10 +395,10 @@
 .day { position: relative; height: 380vh; }
 .day-pin { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: calc(var(--nav-h) + 10px) var(--pad) 26px; transition: background-color .3s linear; }
 .day-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
-.day-clock { font-family: var(--display); font-size: clamp(72px, 10vw, 170px); line-height: .85; color: var(--fg); }
+.day-clock { font-family: var(--display); font-size: clamp(64px, min(10vw, 17svh), 170px); line-height: .85; color: var(--fg); }
 .day-clock small { font-size: .3em; color: var(--muted); }
 .day-say { max-width: 34ch; font-family: var(--data); font-size: 13px; line-height: 1.7; min-height: 5.2em; }
-.day-svg { width: 100%; height: min(54svh, 46vw); margin-top: 2vh; overflow: visible; }
+.day-svg { width: 100%; height: min(54svh, 46vw); flex: 0 1 auto; min-height: 0; margin-top: 2vh; overflow: visible; }
 .day-scale { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 18px; }
 .day-scale button { font-family: var(--data); font-size: 11px; letter-spacing: .14em; color: var(--muted); padding: 2px 4px; }
 .day-scale button.is-on { color: var(--blue); }
@@ -465,3 +469,11 @@
 .model-grid.archive .media { background: #fff; }
 .model-grid.archive .media img { object-fit: contain; }
 .no-js .mass-text p, .rm .mass-text p { grid-area: auto; opacity: 1; margin-bottom: 1em; }
+
+/* short phones (iPhone SE and the like): pinned scenes must still fit */
+@media (max-width: 900px) and (max-height: 760px) {
+  .sun-svg { max-height: 33svh; } .sun-read { font-size: 44px; }
+  .plans-stage { height: 30svh; } .plans-pin .lv-who { display: none; }
+  .mass-stage { max-height: 44svh; }
+  .plan-copy { font-size: 11.5px; }
+}

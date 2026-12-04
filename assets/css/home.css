@@ -41,12 +41,12 @@
 .pn-s { margin: clamp(14px, 2.4vh, 24px) 0 0; max-width: 36ch; font-size: clamp(15px, 1.25vw, 19px); line-height: 1.55; color: rgba(246,244,239,.82); }
 
 /* the copy arrives with the building, letter by letter */
-.js .pn .ch { transform: translate3d(0, 108%, 0) rotate(4deg); transform-origin: 0 100%; transition: transform .7s var(--ease) calc(var(--i) * 8ms); }
-.js .pn.is-on .ch { transform: none; transition: transform 1.25s var(--ease) calc(.05s + var(--i) * 32ms); }
+.js .pn .sx-c { transform: translate3d(0, 108%, 0) rotate(4deg); transform-origin: 0 100%; transition: transform .7s var(--ease) calc(var(--i) * 8ms); }
+.js .pn.is-on .sx-c { transform: none; transition: transform 1.25s var(--ease) calc(.05s + var(--i) * 32ms); }
 .js .pn .pn-k, .js .pn .pn-s { opacity: 0; transform: translate3d(0, 18px, 0); transition: opacity .5s, transform .7s var(--ease); }
 .js .pn.is-on .pn-k { opacity: 1; transform: none; transition: opacity 1s var(--ease) .1s, transform 1.2s var(--ease) .1s; }
 .js .pn.is-on .pn-s { opacity: 1; transform: none; transition: opacity 1.1s var(--ease) .45s, transform 1.3s var(--ease) .45s; }
-.pn-t .ch { transition-property: transform, color; }
+.pn-t .sx-c { transition-property: transform, color; }
 @media (hover: hover) { .pn.is-on:hover .pn-s { color: #fff; } }
 
 /* stage furniture */

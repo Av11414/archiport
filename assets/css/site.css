@@ -292,11 +292,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .js [data-reveal].is-in > .media > img { transform: scale(1); transition: transform 2.2s var(--ease) var(--d, 0s); }
 .js [data-reveal]:has(> .media) { filter: none; transform: none; opacity: 1; }
 /* letters rise out of a mask */
-.ln { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .02em .08em; margin: 0 -.02em -.08em; }
-.ch { display: inline-block; white-space: pre; }
-.js [data-letters] .ch { transform: translate3d(0, 110%, 0) rotate(5deg); transform-origin: 0 100%; }
-.js [data-letters].is-in .ch { transform: none; transition: transform 1.3s var(--ease) calc(.15s + var(--i) * 30ms + var(--d, 0s)); }
-.line-mask { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+.sx-w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .02em .08em; margin: 0 -.02em -.08em; }
+.sx-c { display: inline-block; white-space: pre; }
+.js [data-letters] .sx-c { transform: translate3d(0, 110%, 0) rotate(5deg); transform-origin: 0 100%; }
+.js [data-letters].is-in .sx-c { transform: none; transition: transform 1.3s var(--ease) calc(.15s + var(--i) * 30ms + var(--d, 0s)); }
+.line-mask { display: block; overflow: hidden; padding-bottom: .24em; margin-bottom: -.24em; }
 .line-mask > span { display: block; }
 .js [data-lines] .line-mask > span { transform: translate3d(0, 105%, 0); }
 .js [data-lines].is-in .line-mask > span { transform: none; transition: transform 1.25s var(--ease); transition-delay: calc(var(--i, 0) * 90ms + var(--d, 0s)); }

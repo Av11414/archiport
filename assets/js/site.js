@@ -245,8 +245,8 @@
             c.textContent.split(/(\s+)/).forEach(function (w) {
               if (!w) return;
               if (/^\s+$/.test(w)) { f.appendChild(document.createTextNode(' ')); return; }
-              var ln = document.createElement('span'); ln.className = 'ln'; ln.setAttribute('aria-hidden', 'true');
-              w.split('').forEach(function (ch) { var s = document.createElement('span'); s.className = 'ch'; s.style.setProperty('--i', i++); s.textContent = ch; ln.appendChild(s); });
+              var ln = document.createElement('span'); ln.className = 'sx-w'; ln.setAttribute('aria-hidden', 'true');
+              w.split('').forEach(function (ch) { var s = document.createElement('span'); s.className = 'sx-c'; s.style.setProperty('--i', i++); s.textContent = ch; ln.appendChild(s); });
               f.appendChild(ln);
             });
             c.parentNode.replaceChild(f, c);

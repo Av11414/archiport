@@ -9,8 +9,8 @@
   function letters(el) {
     var i = 0, out = [];
     el.textContent.trim().split(/\s+/).forEach(function (w, wi, all) {
-      var ln = document.createElement('span'); ln.className = 'ln';
-      w.split('').forEach(function (c) { var s = document.createElement('span'); s.className = 'ch'; s.style.setProperty('--i', i++); s.textContent = c; ln.appendChild(s); });
+      var ln = document.createElement('span'); ln.className = 'sx-w';
+      w.split('').forEach(function (c) { var s = document.createElement('span'); s.className = 'sx-c'; s.style.setProperty('--i', i++); s.textContent = c; ln.appendChild(s); });
       out.push(ln); if (wi < all.length - 1) out.push(document.createTextNode(' '));
     });
     el.setAttribute('aria-label', el.textContent.trim());

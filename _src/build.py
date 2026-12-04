@@ -3,7 +3,7 @@ Source pages live next to this file; output goes to the repo root."""
 import re, os, sys
 SRC = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(SRC)
-V = '20261204e'
+V = '20261204f'
 
 def mark(cls='', tag='span', track=False, text='Arav Jivani'):
     t = ' data-track' if track else ''
@@ -94,6 +94,7 @@ def scripts(extra=''):
 def build(name):
     src = open(os.path.join(SRC, name)).read()
     meta, body = src.split('\n---\n', 1)
+    body = re.sub(r'data-model="([^"?]+)"', lambda m: 'data-model="%s?v=%s"' % (m.group(1), V), body)
     m = dict(l.split(':', 1) for l in meta.strip().splitlines())
     m = {k.strip(): v.strip() for k, v in m.items()}
     html = head(m['title'], m['desc'], m.get('theme', '#0a0a0b'), m.get('css', ''), m.get('og', 'images/bay/exterior-sm.webp'), name if name != 'index.html' else '')

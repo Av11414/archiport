@@ -443,6 +443,10 @@
       var loader = new THREE.GLTFLoader(); loader.setDRACOLoader(draco);
       loader.load(host.dataset.model, function (gltf) {
         var model = gltf.scene;
+        // never show modelling leftovers: default primitives the exporter kept
+        var junk = [];
+        model.traverse(function (c) { if (c !== model && /^(cube|sphere|icosphere|uv ?sphere|cylinder|plane|cone|torus|suzanne)(\.\d+)?$/i.test(c.name || '')) junk.push(c); });
+        junk.forEach(function (c) { c.parent && c.parent.remove(c); });
         // a card model: one matte tint, glass kept see-through, hard edges drawn in
         var edges = [];
         model.traverse(function (c) {

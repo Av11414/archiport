@@ -5,7 +5,7 @@ css: bay
 body: t-bay on-light
 nav: portfolio.html
 progress: 1
-js: baysquare
+js: river-map baysquare
 og: images/bay/exterior-sm.webp
 ---
 <nav class="rail" aria-label="Chapters">
@@ -84,17 +84,14 @@ og: images/bay/exterior-sm.webp
 
   <div class="river" data-river>
     <div class="river-pin">
-      <figure class="river-media" data-inspect="River Street, 14–18 Sept, after 5:30pm" data-inspect-bg="#1d2a33" data-inspect-fg="#f2ede3">
-        <div class="rv-map">
-          <img src="images/bay/river.webp" alt="Heat map of River Street from above: the river runs along the top, a purple band marks the quay edge, and warm red and orange patches of people staying cluster in the tree line furthest from the water." loading="lazy" decoding="async">
-          <svg class="rv-over" viewBox="0 0 2550 1169" aria-hidden="true">
-            <path class="rv-dim" fill-rule="evenodd" d=""/>
-            <line class="rv-edge" data-e="0"/><line class="rv-edge" data-e="1"/>
-            <g class="rv-dimn"><line class="rv-dl"/><line class="rv-dt" data-t="0"/><line class="rv-dt" data-t="1"/><text class="rv-dx"></text></g>
-            <polygon class="rv-hit" data-z="0" points=""/><polygon class="rv-hit" data-z="1" points=""/><polygon class="rv-hit" data-z="2" points=""/>
-          </svg>
+      <figure class="river-media" data-inspect="River Street, 14–18 Sept, after 5:30pm" data-inspect-bg="#f2ede3" data-inspect-fg="#1e1b18">
+        <div class="rv-map" data-river-map></div>
+        <div class="rm-key" role="group" aria-label="Layers">
+          <button type="button" class="rk on" data-layer="heat" aria-pressed="true" title="Heat: where people stayed"><span class="rk-ramp"></span><span class="rk-ends"><i>few</i><i>many</i></span></button>
+          <button type="button" class="rk on" data-layer="mov" aria-pressed="true" title="Routes walked, stops of 5s+, obstructions"><svg viewBox="0 0 92 20" aria-hidden="true"><path d="M4 14C24 4 44 4 62 10" fill="none" stroke="#1f4752" stroke-width="2.4" stroke-dasharray="6 4"/><path d="M58 6l6 4.5-7 2.5" fill="none" stroke="#1f4752" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="74" cy="10" r="3" fill="#1f4752"/><path d="M82 6l7 7m0-7l-7 7" stroke="#1f4752" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <button type="button" class="rk on" data-layer="act" aria-pressed="true" title="Activity: hover a letter on the map"><span class="rk-l" title="talking">T</span><span class="rk-l" title="watching the river">W</span><span class="rk-l" title="moving through">M</span><span class="rk-l" title="exercising">X</span><span class="rk-l" title="taking photos">C</span><span class="rk-l" title="on the phone">P</span><span class="rk-l" title="playing">G</span><span class="rk-l" title="waiting">Z</span><span class="rk-l" title="shopping">S</span></button>
+          <span class="rk rk-static" title="Zone lines: 28 ft and 45 ft from the water"><svg viewBox="0 0 44 20" aria-hidden="true"><path d="M2 10H42" stroke="#111" stroke-width="4" stroke-dasharray="5 4"/></svg></span>
         </div>
-        <figcaption>fig. 01 &nbsp;&middot;&nbsp; River Street, Sept 14&ndash;18, after 5:30pm <span class="rv-how">&nbsp;&middot;&nbsp; hover a zone &nbsp;&middot;&nbsp; click for full size</span></figcaption>
       </figure>
       <div class="river-steps">
         <div class="river-step is-on">
@@ -119,13 +116,6 @@ og: images/bay/exterior-sm.webp
     </div>
   </div>
 
-  <div class="wrap">
-    <dl class="legend" data-reveal>
-      <dt>Zones</dt><dd>A 0&ndash;28 ft &middot; B 28&ndash;45 ft &middot; C 45&ndash;71 ft from the water</dd>
-      <dt>Activity</dt><dd>T talk &middot; W watch river &middot; T/W both &middot; X exercise &middot; M moving &middot; P phone &middot; C camera &middot; G play &middot; S shop &middot; Z wait</dd>
-      <dt>Walking</dt><dd>route + direction &middot; stop 5s+ &middot; &times; obstruction. River at the top; the circle shows where the strip sits on the Savannah waterfront.</dd>
-    </dl>
-  </div>
 
   <!-- the numbers -->
   <div class="section">

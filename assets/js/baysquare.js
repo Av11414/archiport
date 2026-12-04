@@ -73,32 +73,31 @@
     if (window.ScrollTrigger) ScrollTrigger.addEventListener('refresh', place);
   }
 
-  /* ── River Street: the heat map, read zone by zone ────────────
-     The drawing is untouched. A light is laid over it in the map's own
-     pixels: its edges sit on the map's dotted 28 ft and 45 ft lines,
-     and it slides from zone to zone as you scroll, or as you hover. */
+  /* ── River Street: the observation, drawn live ───────────────
+     The board is redrawn in its own coordinates (river-map.js). Scroll
+     reads it zone by zone: each zone's heat and activity arrive as it is
+     reached, a light holds on it, and its depth is measured across the
+     drawing. Hover a zone to preview it, a letter to read it; the key
+     under the map switches layers. */
   function river() {
     var s = $('[data-river]'); if (!s) return;
-    var steps = $$('.river-step', s), svg = $('.rv-over', s);
-    if (!svg) { scrub(s, function (p) { stepper(steps, Math.min(2, Math.floor(p * 3))); }, { rmAt: 1 }); return; }
-    var W = 2550, H = 1169, M = .342, K = Math.sqrt(1 + M * M);
-    // vertical offsets of the zone edges from the quay line y = M x (6.35 px per foot)
-    var B = [0, 178, 286, 451], FT = ['0–28 FT', '28–45 FT', '45–71 FT'];
-    var dim = $('.rv-dim', svg), edges = $$('.rv-edge', svg), dl = $('.rv-dl', svg), dt = $$('.rv-dt', svg), dx = $('.rv-dx', svg), hits = $$('.rv-hit', svg);
+    var steps = $$('.river-step', s), host = $('[data-river-map]', s);
+    if (!host || !window.RiverMap) { scrub(s, function (p) { stepper(steps, Math.min(2, Math.floor(p * 3))); }, { rmAt: 1 }); return; }
+    var svg = RiverMap.build(host), W = RiverMap.W, H = RiverMap.H, M = .342, K = Math.sqrt(1 + M * M);
+    var B = [58, 178, 286, 498], FT = ['0–28 FT', '28–45 FT', '45–71 FT'];
+    var dim = $('.rv-dim', svg), edges = $$('.rv-edge', svg), dl = $('.rv-dl', svg), dt = $$('.rv-dt', svg), dx = $('.rv-dx', svg);
     var band = function (b0, b1) { return '0,' + b0 + ' ' + W + ',' + (M * W + b0) + ' ' + W + ',' + (M * W + b1) + ' 0,' + b1; };
-    hits.forEach(function (h, z) { h.setAttribute('points', band(B[z], B[z + 1])); });
-    var X0 = 1560;                                     // where the depth is measured, clear of the map's labels
-    // a point on the perpendicular from the quay at X0, reaching the line y = M x + b
+    var X0 = 1250;
     function perp(b) { var d = b / K; return [X0 - (M / K) * d, M * X0 + (1 / K) * d]; }
-    var cur = [B[0], B[1]], goal = cur.slice(), zone = 0, hover = -1, scrollZone = 0, raf = 0, nums = steps.map(function (st) { return $('.big', st); });
-    var vals = nums.map(function (n) { return n ? parseFloat(n.firstChild.nodeValue) : 0; });
+    var cur = [B[0], B[1]], goal = cur.slice(), zone = -1, hover = -1, scrollZone = 0, raf = 0;
+    var nums = steps.map(function (st) { return $('.big', st); }), vals = nums.map(function (n) { return n ? parseFloat(n.firstChild.nodeValue) : 0; });
     function count(z) {
       var n = nums[z]; if (!n) return; var v = vals[z], t0 = performance.now();
       (function tick(t) { var k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3); n.firstChild.nodeValue = (v * e).toFixed(1); if (k < 1) requestAnimationFrame(tick); })(t0);
     }
     function paint() {
       var b0 = cur[0], b1 = cur[1];
-      dim.setAttribute('d', 'M0 0H' + W + 'V' + H + 'H0Z M' + band(b0, b1).split(' ').join(' L') + 'Z');
+      dim.setAttribute('d', 'M' + band(B[0], B[3]).split(' ').join(' L') + 'Z M' + band(b0, b1).split(' ').join(' L') + 'Z');
       [b0, b1].forEach(function (b, i) { var e = edges[i]; e.setAttribute('x1', 0); e.setAttribute('y1', b); e.setAttribute('x2', W); e.setAttribute('y2', M * W + b); });
       var p0 = perp(b0), p1 = perp(b1), tx = 18 / K, ty = 18 * M / K;
       dl.setAttribute('x1', p0[0]); dl.setAttribute('y1', p0[1]); dl.setAttribute('x2', p1[0]); dl.setAttribute('y2', p1[1]);
@@ -106,23 +105,34 @@
       dx.setAttribute('x', (p0[0] + p1[0]) / 2 + 30); dx.setAttribute('y', (p0[1] + p1[1]) / 2 + 12);
     }
     function loop() {
-      cur[0] += (goal[0] - cur[0]) * .14; cur[1] += (goal[1] - cur[1]) * .14;
-      paint();
+      cur[0] += (goal[0] - cur[0]) * .14; cur[1] += (goal[1] - cur[1]) * .14; paint();
       if (Math.abs(goal[0] - cur[0]) + Math.abs(goal[1] - cur[1]) > .4) raf = requestAnimationFrame(loop); else { cur = goal.slice(); paint(); raf = 0; }
     }
     function show(z) {
+      svg.setAttribute('data-upto', Math.max(z, scrollZone));
       if (z === zone) return; zone = z;
       goal = [B[z], B[z + 1]]; dx.textContent = FT[z];
       stepper(steps, z); count(z);
       if (!raf) raf = requestAnimationFrame(loop);
     }
     dx.textContent = FT[0]; paint();
-    hits.forEach(function (h, z) {
-      h.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hover = z; show(z); } });
-      h.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { hover = -1; show(scrollZone); } });
+    // hover reads the zone under the pointer, from its place on the drawing
+    svg.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H, b = y - M * x;
+      var z = b < B[0] || b > B[3] ? -1 : b < B[1] ? 0 : b < B[2] ? 1 : 2;
+      if (z !== hover) { hover = z; show(z < 0 ? scrollZone : z); }
     });
-    zone = -1; show(0);
-    scrub(s, function (p) { scrollZone = Math.min(2, Math.floor(p * 3)); if (hover < 0) show(scrollZone); }, { rmAt: 1 });
+    svg.addEventListener('pointerleave', function () { hover = -1; show(scrollZone); });
+    // the key switches layers
+    $$('.rm-key [data-layer]', s).forEach(function (k) {
+      k.addEventListener('click', function () {
+        var on = !k.classList.contains('on'); k.classList.toggle('on', on); k.setAttribute('aria-pressed', on);
+        svg.classList.toggle('no-' + k.dataset.layer, !on);
+      });
+    });
+    show(0);
+    scrub(s, function (p) { scrollZone = Math.min(2, Math.floor(p * 3)); if (hover < 0) show(scrollZone); else svg.setAttribute('data-upto', Math.max(hover, scrollZone)); }, { rmAt: 1 });
   }
 
   /* ── plan figures shared by the River Street drawings ──────── */

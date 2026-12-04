@@ -115,8 +115,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .mark-face { animation: glint 7s var(--ease-io) infinite; }
 .mark-refl {
   position: absolute; left: 0; top: 100%;
+  margin-top: -.2em;               /* the baseline, not the descender box, is the floor */
   transform: scaleY(-1);
-  transform-origin: top;
+  transform-origin: 50% 50%;
   opacity: .42;
   filter: blur(0.6px);
   -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,.9) 0%, rgba(0,0,0,.25) 38%, transparent 62%);
@@ -278,6 +279,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .cursor span { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: #000; opacity: 0; transition: opacity .2s; white-space: nowrap; }
 .cursor.is-on { opacity: 1; }
+.cursor.is-off { opacity: 0 !important; }
+.model canvas { cursor: grab; } .model canvas:active { cursor: grabbing; }
 .cursor.is-big { width: 86px; height: 86px; margin: -43px 0 0 -43px; }
 .cursor.is-big span { opacity: 1; }
 @media (hover: none), (pointer: coarse) { .cursor { display: none; } }

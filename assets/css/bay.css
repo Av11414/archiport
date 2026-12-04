@@ -72,9 +72,9 @@
 .bs-hero { position: relative; height: 260vh; }
 .bs-hero-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .bs-title-wrap { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: var(--nav-h) var(--pad) 16vh; z-index: 2; }
-.bs-title { font-family: var(--display); color: var(--blue); font-size: clamp(84px, 17vw, 300px); line-height: .82; letter-spacing: -0.035em; margin: 0; font-weight: 400; }
+.bs-title { font-family: var(--display); color: var(--blue); font-size: clamp(84px, min(17vw, 30svh), 300px); line-height: .82; letter-spacing: -0.035em; margin: .2em 0 0; padding-bottom: .26em; font-weight: 400; }
 .bs-title .sq { display: inline-block; }
-.bs-kicker { font-family: var(--data); font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--fg); margin: clamp(40px, 7vh, 72px) 0 0 .4em; max-width: 60ch; line-height: 1.8; }
+.bs-kicker { font-family: var(--data); font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--fg); margin: clamp(16px, 3vh, 36px) 0 0 .4em; max-width: 60ch; line-height: 1.8; }
 .bs-hero-meta { position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(24px, 5vh, 48px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; z-index: 2; }
 .bs-hero-meta span { display: block; font-family: var(--data); font-size: 12px; }
 .bs-hero-meta .label { margin-bottom: 6px; }

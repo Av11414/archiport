@@ -3,7 +3,12 @@
 .dw .k{fill:var(--dw-cut,#17150f);stroke:var(--dw-cut,#17150f);stroke-width:1px}
 .dw .hat{fill:url(#os-hat);stroke:var(--dw-ink,#17150f);stroke-width:1.2px}
 .dw .earth{fill:url(#os-earth);stroke:none}
+.dw .gl{fill:none;stroke:var(--dw-ink,#17150f);stroke-width:3.2px}
+.dw .pp{fill:none;stroke:var(--dw-ink,#17150f);stroke-width:2.4px;stroke-linejoin:miter}
 .dw .p{fill:none;stroke:var(--dw-ink,#17150f);stroke-width:1.7px;stroke-linejoin:miter}
+.dw .glz{fill:var(--dw-ink,#17150f);opacity:.07}
+.dw .glow{fill:var(--dw-acc,#c66a33);opacity:.22}
+.dw .shd{fill:#000;opacity:.35}
 .dw .s{fill:none;stroke:var(--dw-ink,#17150f);stroke-width:1px}
 .dw .t{fill:none;stroke:var(--dw-ink,#17150f);stroke-width:.6px;opacity:.8}
 .dw .h{fill:none;stroke:var(--dw-ink,#17150f);stroke-width:.45px;opacity:.5}

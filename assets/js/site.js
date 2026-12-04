@@ -159,6 +159,7 @@
     document.addEventListener('pointerleave', function () { c.classList.remove('is-on'); });
     (function loop() { cx += (x - cx) * .22; cy += (y - cy) * .22; c.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)'; requestAnimationFrame(loop); })();
     document.addEventListener('pointerover', function (e) {
+      c.classList.toggle('is-off', !!e.target.closest('.model canvas'));
       var t = e.target.closest('[data-cursor]');
       if (t) { label.textContent = t.dataset.cursor; c.classList.add('is-big'); }
       else c.classList.remove('is-big');
@@ -423,7 +424,7 @@
     function teardown() {
       if (!state) return;
       cancelAnimationFrame(state.raf); state.controls.dispose();
-      state.scene.traverse(function (o) { if (o.isMesh) { o.geometry.dispose(); (Array.isArray(o.material) ? o.material : [o.material]).forEach(function (m) { m && m.dispose(); }); } });
+      state.scene.traverse(function (o) { if (o.isMesh || o.isLineSegments) { o.geometry.dispose(); (Array.isArray(o.material) ? o.material : [o.material]).forEach(function (m) { m && m.dispose(); }); } });
       state.renderer.dispose(); state = null;
       canvas.style.display = 'none'; note.style.display = 'none'; btn.style.display = ''; btn.textContent = 'View 3D model';
     }
@@ -433,17 +434,30 @@
       renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(w, h, false);
       renderer.setClearColor(new THREE.Color(clear), 1); renderer.outputEncoding = THREE.sRGBEncoding;
       var scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, w / h, .01, 2000);
-      scene.add(new THREE.AmbientLight(0xffffff, .6));
-      var key = new THREE.DirectionalLight(0xffffff, 1.05); key.position.set(6, 12, 8); scene.add(key);
-      var fil = new THREE.DirectionalLight(0xd0e0ff, .42); fil.position.set(-10, 4, -6); scene.add(fil);
-      var rim = new THREE.DirectionalLight(0xffeedd, .26); rim.position.set(2, -4, -8); scene.add(rim);
+      scene.add(new THREE.HemisphereLight(0xffffff, new THREE.Color(clear).multiplyScalar(2.2), .55));
+      var key = new THREE.DirectionalLight(0xfff4e6, .95); key.position.set(7, 11, 6); scene.add(key);
+      var fil = new THREE.DirectionalLight(0xdfe8ff, .22); fil.position.set(-9, 3, -5); scene.add(fil);
       var controls = new THREE.OrbitControls(camera, canvas); controls.enableDamping = true; controls.dampingFactor = .055; controls.screenSpacePanning = true;
       state = { renderer: renderer, scene: scene, camera: camera, controls: controls, raf: 0 };
       var draco = new THREE.DRACOLoader(); draco.setDecoderPath(DRACO);
       var loader = new THREE.GLTFLoader(); loader.setDRACOLoader(draco);
       loader.load(host.dataset.model, function (gltf) {
         var model = gltf.scene;
-        model.traverse(function (c) { if (!c.isMesh) return; (Array.isArray(c.material) ? c.material : [c.material]).forEach(function (m) { if (m && !m.map && m.color) { m.color.set(tint); m.roughness = .68; m.metalness = .04; m.needsUpdate = true; } }); });
+        // a card model: one matte tint, glass kept see-through, hard edges drawn in
+        var edges = [];
+        model.traverse(function (c) {
+          if (!c.isMesh) return;
+          var glass = false;
+          (Array.isArray(c.material) ? c.material : [c.material]).forEach(function (m) {
+            if (!m) return;
+            if (/glass|glaz/i.test(m.name || '')) { glass = true; m.color && m.color.set(clear).offsetHSL(0, 0, .18); m.transparent = true; m.opacity = .35; m.depthWrite = false; m.metalness = 0; m.roughness = .1; }
+            else if (!m.map && m.color) { m.color.set(tint); m.roughness = .82; m.metalness = 0; }
+            m.needsUpdate = true;
+          });
+          if (!glass && c.geometry) edges.push(c);
+        });
+        var lineMat = new THREE.LineBasicMaterial({ color: new THREE.Color(clear).multiplyScalar(.6), transparent: true, opacity: .55 });
+        edges.forEach(function (c) { var l = new THREE.LineSegments(new THREE.EdgesGeometry(c.geometry, 35), lineMat); c.add(l); });
         scene.add(model);
         var box = new THREE.Box3().setFromObject(model), ctr = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
         var md = Math.max(size.x, size.y, size.z) || 1, dist = (md * .5) / Math.tan((camera.fov * Math.PI / 180) * .5) * 2;

@@ -5,11 +5,8 @@
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
 
-/style.css
-  Cache-Control: public, max-age=31536000, immutable
-
-/script.js
-  Cache-Control: public, max-age=31536000, immutable
+/assets/svg/*
+  Cache-Control: public, max-age=86400
 
 /images/*
   Cache-Control: public, max-age=31536000, immutable

@@ -182,22 +182,8 @@
     // ── where this is: the locator
     el('line', { x1: 1395, y1: 550, x2: 2036, y2: 362, stroke: '#c4664a', 'stroke-width': '11', 'stroke-linecap': 'round' }, svg);
     var loc = el('g', { 'clip-path': 'url(#rm-loc)' }, svg);
-    el('rect', { x: 2020, y: 40, width: 500, height: 500, fill: '#efe7d9' }, loc);
-    el('polygon', { points: pts([[2020, 40], [2520, 40], [2520, 300], [2020, 196]]), fill: '#24505f' }, loc);
-    el('path', { d: 'M2230 140C2300 150 2400 168 2510 196', stroke: 'rgba(255,255,255,.7)', 'stroke-width': '3', 'stroke-dasharray': '12 10', fill: 'none' }, loc);
-    el('rect', { x: 2196, y: 158, width: 70, height: 24, rx: 5, fill: '#f4f1ea', stroke: '#2a2a2a', 'stroke-width': '2.5', transform: 'rotate(12 2231 170)' }, loc);
-    [[2020, 238, 2520, 340], [2020, 346, 2520, 448]].forEach(function (r) { el('line', { x1: r[0], y1: r[1], x2: r[2], y2: r[3], stroke: '#fff', 'stroke-width': '22' }, loc); });
-    [[2090, 210, 2050, 520], [2250, 240, 2215, 540], [2410, 276, 2380, 540]].forEach(function (r) { el('line', { x1: r[0], y1: r[1], x2: r[2], y2: r[3], stroke: '#fff', 'stroke-width': '16' }, loc); });
-    for (var bxi = 0; bxi < 4; bxi++) for (var byi = 0; byi < 3; byi++) {
-      var X = 2108 + bxi * 160 - byi * 34, Y = 262 + byi * 104 + bxi * 32;
-      el('rect', { x: X, y: Y, width: 120, height: 66, fill: '#d9d2c6', stroke: '#b9b1a4', 'stroke-width': '2', transform: 'rotate(11.5 ' + X + ' ' + Y + ')' }, loc);
-      el('circle', { cx: X + 22, cy: Y + 82, r: 14, fill: '#6f9658' }, loc); el('circle', { cx: X + 96, cy: Y + 90, r: 12, fill: '#6f9658' }, loc);
-    }
-    el('polygon', { points: pts([[2300, 212], [2452, 244], [2446, 284], [2294, 252]]), fill: 'rgba(214,66,52,.25)', stroke: '#d64234', 'stroke-width': '5' }, loc);
-    el('circle', { cx: 2318, cy: 216, r: 12, fill: '#3b82f6', stroke: '#fff', 'stroke-width': '5' }, loc);
-    [['Savannah Belles Ferry', 2330, 158, 10], ['Rousakis Riverfront Plaza', 2128, 222, 11.5], ['East River St', 2240, 284, 11.5], ['Yamacraw Bluff', 2400, 300, 0], ['E Bay St', 2140, 372, 11.5], ['Bull St', 2058, 392, -76]].forEach(function (l) {
-      el('text', { x: l[1], y: l[2], class: 'rm-loc-t' + (l[2] < 200 ? ' on-water' : ''), transform: 'rotate(' + l[3] + ' ' + l[1] + ' ' + l[2] + ')' }, loc).textContent = l[0];
-    });
+    // the aerial from the board itself, not a redraw
+    el('image', { href: 'images/bay/river-locator.webp', x: 2025, y: 45, width: 480, height: 480, preserveAspectRatio: 'xMidYMid slice' }, loc);
     el('circle', { cx: 2265, cy: 285, r: 245, fill: 'none', stroke: '#c4664a', 'stroke-width': '22' }, svg);
 
     // the board's paper edge

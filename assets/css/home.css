@@ -15,6 +15,18 @@
 .st-mark .mark-refl { opacity: .45; filter: blur(1.4px); }
 .st-line { margin: clamp(64px, 13vh, 150px) 0 0; max-width: 34ch; font-size: clamp(15px, 1.3vw, 19px); line-height: 1.6; color: #8f8e8a; }
 .st-line em { color: #ecebe7; }
+/* the facts, and the two things a reviewer wants: the PDF and the resume */
+.st-name { padding-bottom: 15vh; }
+.st-line { margin-top: clamp(56px, 11vh, 130px); max-width: 44ch; }
+.st-act { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: clamp(20px, 3.4vh, 34px) 0 0; }
+.st-b { padding: 12px 20px; border: 1px solid rgba(236,235,231,.24); border-radius: 99px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #ecebe7; transition: background .35s, color .35s, border-color .35s; }
+.st-b:hover { border-color: #ecebe7; }
+.st-b.is-main { background: #ecebe7; color: #0a0a0b; border-color: #ecebe7; }
+.st-b.is-main:hover { background: #fff; }
+.js .st-act { opacity: 0; transform: translateY(14px); }
+.is-lit .st-act { opacity: 1; transform: none; transition: opacity 1.1s var(--ease) 1.5s, transform 1.3s var(--ease) 1.5s; }
+/* the first building waits at the foot of the screen, and can be opened from there */
+.js .pn:first-of-type { pointer-events: auto; }
 
 /* intro: the name comes into focus */
 .js .st-mark .mark { opacity: 0; filter: blur(22px); letter-spacing: .12em; transform: scale(1.06); }
@@ -71,24 +83,24 @@
   .st-count { bottom: 40px; right: auto; left: var(--pad); }
 }
 
-/* ── monolith ─────────────────────────────────────────────── */
-.mono { position: relative; height: 230svh; background: #000; }
-.mono-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-items: center; }
-.mono-word { position: absolute; left: 50%; top: 50%; margin: 0; white-space: nowrap; transform: translate(-50%, -50%); will-change: transform; }
-.mono-word .mark { font-size: clamp(110px, 27vw, 480px); letter-spacing: -0.06em; }
-.mono-word .mark-refl { opacity: .3; }
-.mono-phone { position: relative; z-index: 2; display: block; width: clamp(200px, 21vw, 310px); aspect-ratio: 9 / 16; border-radius: 28px; overflow: hidden; background: #000; will-change: transform;
-  box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 50px 140px -30px rgba(0,0,0,1), 0 0 120px -20px rgba(180,190,210,.18); }
+/* ── monolith: a short aside near the foot of the page ───── */
+.mono { position: relative; background: #000; padding: clamp(64px, 11vh, 130px) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.mono-in { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(26px, 5vw, 84px); align-items: center; }
+.mono-phone { display: block; width: clamp(132px, 14vw, 210px); aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; background: #000;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 40px 100px -30px rgba(0,0,0,1), 0 0 90px -20px rgba(180,190,210,.16); }
 .mono-phone video { width: 100%; height: 100%; object-fit: cover; }
-.mono-copy { position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(28px, 6vh, 60px); z-index: 3; display: flex; justify-content: space-between; align-items: end; gap: 24px; font-size: clamp(14px, 1.15vw, 17px); line-height: 1.6; color: #9a9a9a; }
+.mono-k { margin: 0 0 14px; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
+.mono-word { margin: 0 0 clamp(34px, 6vw, 84px); font-weight: 400; line-height: 1; }
+.mono-word .mark { font-size: clamp(50px, 9.4vw, 160px); letter-spacing: -0.06em; }
+.mono-word .mark-refl { opacity: .3; }
+.mono-copy { font-size: clamp(14px, 1.15vw, 17px); line-height: 1.6; color: #9a9a9a; }
 .mono-copy p { margin: 0; } .mono-copy em { color: #e6e6e6; }
-.mono-links { display: flex; gap: 28px; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; }
+.mono-links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 22px !important; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; }
 .mono-links a { color: #e6e6e6; position: relative; padding: 6px 0; }
 .mono-links a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .6s var(--ease); }
 .mono-links a:hover::after { transform: scaleX(1); transform-origin: left; }
-.js .mono-copy { opacity: 0; transform: translateY(20px); transition: opacity .8s, transform 1s var(--ease); }
-.mono.is-on .mono-copy { opacity: 1; transform: none; }
-@media (max-width: 720px) { .mono-copy { flex-direction: column; align-items: start; } }
+.js .mono-in { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease), transform 1.1s var(--ease); }
+.mono.is-on .mono-in { opacity: 1; transform: none; }
 
 /* ── statement ────────────────────────────────────────────── */
 .say { position: relative; height: 260svh; }
@@ -117,9 +129,13 @@
 .hello-links a { color: var(--muted); transition: color .3s; } .hello-links a:hover { color: var(--fg); }
 
 /* without script: a plain, readable page */
-.no-js .stage, .no-js .mono, .no-js .say { height: auto; }
-.no-js .stage-pin, .no-js .mono-pin, .no-js .say-pin { position: relative; height: auto; }
+.no-js .stage, .no-js .say { height: auto; }
+.no-js .stage-pin, .no-js .say-pin { position: relative; height: auto; }
 .no-js .st-name { position: relative; min-height: 100svh; }
 .no-js .pn { position: relative; height: 100svh; }
-.no-js .mono-pin { min-height: 100svh; }
 .no-js .st-ui { display: none; }
+@media (max-width: 720px) {
+  .mono-phone { width: 104px; border-radius: 16px; }
+  .mono-word .mark { font-size: clamp(28px, 9.4vw, 50px); }
+  .mono-word { margin-bottom: 30px; }
+}

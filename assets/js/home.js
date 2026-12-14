@@ -33,7 +33,7 @@
     var GROW = [.3, 1.35], HOLD = .6, WIPE = .95, STEP = WIPE + .55;
     var starts = [GROW[0]]; for (var i = 1; i < pns.length; i++) starts.push(GROW[1] + HOLD + (i - 1) * STEP);
 
-    var mono = document.querySelector('[data-mono]'), word = mono && mono.querySelector('.mono-word'), phone = mono && mono.querySelector('.mono-phone');
+    var mono = document.querySelector('[data-mono]');
     var say = document.querySelector('[data-say]'), words = [];
     if (say) {
       var t = say.querySelector('.say-t');
@@ -41,9 +41,12 @@
       words = [].slice.call(t.querySelectorAll('.w'));
     }
 
+    // the first building comes up to wait under the name, once the name is in focus
+    var PEEK = .31, t0 = performance.now(), peek = 0;
     var last = -1, cur = -1, lastW = 0;
     function frame() {
       var vh = innerHeight, y = scrollY;
+      var pk = ease(clamp((performance.now() - t0 - 1500) / 1500, 0, 1)); if (pk !== peek) { peek = pk; last = -1; }
       if (y === last && innerWidth === lastW) return; last = y; lastW = innerWidth;
 
       /* stage */
@@ -55,10 +58,11 @@
         name.style.transform = 'translate3d(0,' + (-ne * 7) + 'vh,0) scale(' + (1 - ne * .2) + ')';
         name.style.opacity = 1 - clamp((u - .08) / .6, 0, 1);
         name.style.filter = 'blur(' + (ne * 12).toFixed(2) + 'px)';
+        name.style.visibility = u > .7 ? 'hidden' : '';
         ui.classList.toggle('is-gone', u > .04);
         // the first building grows from a frame to the whole screen
         // it rises from below as a small frame, over the fading name, then opens out
-        var rise = ease(clamp((u - .02) / .5, 0, 1));
+        var rise = lerp(PEEK * peek, 1, ease(clamp((u - .02) / .5, 0, 1)));
         var g = eio(clamp((u - GROW[0]) / (GROW[1] - GROW[0]), 0, 1));
         var tall = innerHeight > innerWidth, p0 = pns[0], iy = (1 - g) * (tall ? 30 : 27), ix = (1 - g) * (tall ? 12 : 33), rad = (1 - g) * 20;
         var off = (1 - rise) * 80, top = Math.min(100, iy + off), bot = iy - off;
@@ -90,14 +94,11 @@
         });
       }
 
-      /* monolith: the word slides behind the reel */
+      /* monolith: arrives once */
       if (mono) {
         var m = mono.getBoundingClientRect();
         if (m.bottom > 0 && m.top < vh) {
-          var a = clamp((vh - m.top) / (m.height + vh), 0, 1), inn = ease(clamp((vh - m.top) / vh, 0, 1));
-          word.style.transform = 'translate(calc(-50% + ' + lerp(34, -34, a) + 'vw), -50%)';
-          phone.style.transform = 'translate3d(0,' + ((1 - inn) * 36) + 'vh,0) scale(' + lerp(.82, 1, inn) + ') rotate(' + ((1 - inn) * -4) + 'deg)';
-          mono.classList.toggle('is-on', inn > .9);
+          if (m.top < vh * .78) mono.classList.add('is-on');
         }
       }
 

@@ -1,9 +1,9 @@
-// node _print/pdf.js [--shots dir]  ->  _print/Arav-Jivani-Portfolio.pdf (and page previews)
+// node _print/pdf.js [--shots dir]  ->  Arav-Jivani-Portfolio.pdf at the site root (and page previews)
 const { chromium } = require('playwright');
 const path = require('path');
 (async () => {
   const src = 'file://' + path.join(__dirname, 'portfolio.html');
-  const out = path.join(__dirname, 'Arav-Jivani-Portfolio.pdf');
+  const out = path.join(__dirname, '..', 'Arav-Jivani-Portfolio.pdf');
   const shots = process.argv.includes('--shots') ? process.argv[process.argv.indexOf('--shots') + 1] : null;
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1056, height: 816 } });

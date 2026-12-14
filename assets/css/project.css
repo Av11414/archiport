@@ -168,3 +168,13 @@
   .pj-sim-pin { gap: 10px; padding-bottom: 14px; }
   .sim-med .sim-stage { grid-template-rows: 1fr 1.1fr; }
 }
+
+/* the sheets as they were first drawn, small, under the live drawings */
+.pj-orig { margin-top: clamp(36px, 6vh, 72px); padding-top: clamp(20px, 3vh, 32px); border-top: 1px solid var(--line); }
+.pj-orig-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 20px); margin-top: 18px; }
+.pj-osheet { margin: 0; cursor: zoom-in; }
+.pj-osheet img { display: block; width: 100%; height: auto; border-radius: 4px; background: #f9f9f7; transition: transform .6s var(--ease); }
+.pj-osheet:hover img { transform: translateY(-4px); }
+.pj-osheet figcaption { margin-top: 10px; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.pj-osheet figcaption b { font-weight: 400; color: var(--fg); margin-right: 10px; }
+@media (max-width: 720px) { .pj-orig-row { grid-template-columns: 1fr 1fr; } }

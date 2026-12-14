@@ -100,7 +100,7 @@ P('''<section class="page intro">
       <li><span class="n">01</span><span class="t">Bay Square</span><span class="m">Savannah, GA &nbsp;&middot;&nbsp; ARCH 310 studio &nbsp;&middot;&nbsp; 2026</span><span class="p">03</span></li>
       <li><span class="n">02</span><span class="t">The House of Meditation</span><span class="m">Tokyo &nbsp;&middot;&nbsp; Personal project &nbsp;&middot;&nbsp; 2025&ndash;26</span><span class="p">12</span></li>
       <li><span class="n">03</span><span class="t">O1</span><span class="m">Kampala &nbsp;&middot;&nbsp; Built &nbsp;&middot;&nbsp; 2026</span><span class="p">16</span></li>
-      <li><span class="n">04</span><span class="t">Garden Intellectual Space</span><span class="m">Kampala &nbsp;&middot;&nbsp; Design-build &nbsp;&middot;&nbsp; 2026</span><span class="p">19</span></li>
+      <li><span class="n">04</span><span class="t">Garden Intellectual Space</span><span class="m">Kampala &nbsp;&middot;&nbsp; Proposal &nbsp;&middot;&nbsp; 2026</span><span class="p">19</span></li>
     </ol>
   </div>
   %s
@@ -278,7 +278,7 @@ P('''<section class="page opener garden">
   <div class="op-img">%s</div>
   <div class="op-t">
     <div><p class="k num">04</p><h2>Garden Intellectual Space</h2><p class="lede">Eleven feet square. Four slots that let the morning in as bars.</p></div>
-    <dl class="facts"><dt>Location</dt><dd>Kampala, Uganda</dd><dt>Program</dt><dd>Study pavilion, design-build</dd><dt>Year</dt><dd>2026</dd><dt>Size</dt><dd>11&prime;-0&Prime; square</dd></dl>
+    <dl class="facts"><dt>Location</dt><dd>Kampala, Uganda</dd><dt>Program</dt><dd>Study pavilion</dd><dt>Status</dt><dd>Designed for construction, unbuilt</dd><dt>Year</dt><dd>2026</dd><dt>Size</dt><dd>11&prime;-0&Prime; square</dd></dl>
     <p class="body">A personal test: can I design for purpose? One small room, made to support working conditions and productivity, and to study how materials change an interior. Entered through a sliding glass door from a low deck, with four lounge chairs set around a sunken planter.</p>
   </div>
   %s

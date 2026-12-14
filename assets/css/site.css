@@ -378,3 +378,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .foot li a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .foot-base { display: flex; justify-content: space-between; margin-top: clamp(56px, 9vh, 96px); }
 @media (max-width: 820px) { .foot-grid { grid-template-columns: 1fr 1fr; } .foot-grid > :first-child { grid-column: 1 / -1; margin-bottom: 24px; } }
+
+/* the places to stand in a model */
+.model-views { position: absolute; right: 14px; bottom: 12px; z-index: 3; display: flex; gap: 6px; }
+.model-views button { padding: 9px 14px; border: 1px solid var(--line); border-radius: 99px; background: color-mix(in srgb, var(--bg) 78%, transparent); color: var(--muted); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; backdrop-filter: blur(8px); transition: color .3s, border-color .3s, background .3s; }
+.model-views button:hover { color: var(--fg); }
+.model-views button.on { color: var(--bg); background: var(--fg); border-color: var(--fg); }
+@media (max-width: 720px) { .model { aspect-ratio: 4 / 5 !important; } .model-note { display: none !important; } .model-views { left: 12px; right: 12px; justify-content: center; } }

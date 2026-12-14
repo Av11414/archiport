@@ -30,7 +30,7 @@
     setTimeout(function () { stage.classList.add('is-lit'); }, 350);
 
     // the timeline, in screen-heights of scroll
-    var GROW = [.3, 1.35], HOLD = .6, WIPE = .95, STEP = WIPE + .55;
+    var GROW = [.2, 1.0], HOLD = .4, WIPE = .75, STEP = WIPE + .4;
     var starts = [GROW[0]]; for (var i = 1; i < pns.length; i++) starts.push(GROW[1] + HOLD + (i - 1) * STEP);
 
     var mono = document.querySelector('[data-mono]');

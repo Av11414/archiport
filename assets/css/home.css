@@ -5,7 +5,7 @@
 .t-home { --bg: #070708; --bg-2: #101012; --fg: #ecebe7; --muted: #7c7b77; --line: rgba(236,235,231,.12); --accent: #c9ccd1; }
 
 /* ── the stage ────────────────────────────────────────────── */
-.stage { position: relative; height: 730svh; }
+.stage { position: relative; height: 580svh; }
 .stage-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #070708; }
 
 /* name */
@@ -103,7 +103,7 @@
 .mono.is-on .mono-in { opacity: 1; transform: none; }
 
 /* ── statement ────────────────────────────────────────────── */
-.say { position: relative; height: 260svh; }
+.say { position: relative; height: 190svh; }
 .say-pin { position: sticky; top: 0; height: 100svh; display: grid; place-content: center; padding: 0 var(--pad); }
 .say-t { margin: 0; max-width: 21ch; font-size: clamp(30px, 4.6vw, 78px); line-height: 1.1; letter-spacing: -0.04em; }
 .say-t .w { display: inline-block; opacity: .13; transition: opacity .25s linear; }

@@ -418,52 +418,170 @@
     function teardown() {
       if (!state) return;
       cancelAnimationFrame(state.raf); state.controls.dispose();
-      state.scene.traverse(function (o) { if (o.isMesh || o.isLineSegments) { o.geometry.dispose(); (Array.isArray(o.material) ? o.material : [o.material]).forEach(function (m) { m && m.dispose(); }); } });
+      state.scene.traverse(function (o) { if ((o.isMesh || o.isLineSegments) && o.geometry) { o.geometry.dispose(); (Array.isArray(o.material) ? o.material : [o.material]).forEach(function (m) { m && m.dispose(); }); } });
       state.renderer.dispose(); state = null;
       canvas.style.display = 'none'; note.style.display = 'none'; btn.style.display = ''; btn.textContent = 'View 3D model';
+      var vb = host.querySelector('.model-views'); if (vb) vb.style.display = 'none';
     }
+    /* what each model is made of, where the sun stands, and the places to stand */
+    var KITS = {
+      garden: {
+        sun: [.95, .62, .3],
+        skin: function (n) {
+          if (/glass/i.test(n)) return 'glass';
+          if (/aluminum/i.test(n)) return [0x24211e, .45, .5];
+          if (/roof/i.test(n)) return [0x8a6642, .8, 0];
+          if (/floor/i.test(n)) return [0xb08a62, .7, 0];
+          if (/leather|linen/i.test(n)) return [0xd8d0c2, .95, 0];
+          if (/rattan/i.test(n)) return [0xb8986a, .9, 0];
+          if (/birch/i.test(n)) return [0x5a4632, .9, 0];
+          if (/cappuccino/i.test(n)) return [0x8d7158, .4, 0];
+          if (/pewter|coffee|rubber|metal/i.test(n)) return [0x34302c, .45, .55];
+          return [0xc49a68, .78, 0];                      // timber walls
+        },
+        views: [{ n: 'Exterior' }, { n: 'Interior', at: [-26.3, 5.3, -4.4], to: [-19.4, 4.2, -11.2], fov: 62 }]
+      },
+      meditation: {
+        sun: [.28, .92, .22],
+        skin: function (n) {
+          if (/glass|glaz/i.test(n)) return 'glass';
+          if (/pedastal|pedestal/i.test(n)) return [0x8a5a32, .7, 0];
+          if (/stair|landing|stringer|run|tread/i.test(n)) return [0x6b4e36, .75, 0];
+          if (/railing|handrail/i.test(n)) return [0x2b2927, .5, .4];
+          if (/floor/i.test(n)) return [0x7b6a58, .8, 0];
+          if (/sink/i.test(n)) return [0xcfcac0, .5, 0];
+          if (/door/i.test(n)) return [0x3a3531, .6, .2];
+          if (/roof/i.test(n)) return [0x3b3936, .9, 0];
+          return [0x4a4641, .92, 0];                      // the black walls, lifted enough to read
+        },
+        lamp: [.62, .8, .6],
+        views: [{ n: 'Exterior' }, { n: 'Interior', frac: [.62, .2, .26], look: [.62, .62, .85], fov: 68 }]
+      },
+      o1: {
+        sun: [.5, .8, .45],
+        views: [{ n: 'From above' }, { n: 'Seated', at: [0, .3, 2.35], to: [0, .15, -2.6], fov: 62 }]
+      }
+    };
+
+    /* O1 is small enough to build from its own dimensions (metres): no file to load */
+    function buildO1() {
+      var g = new THREE.Group(), M = function (c, r) { var m = new THREE.MeshStandardMaterial({ color: c, roughness: r == null ? .85 : r, metalness: 0 }); m.color.convertSRGBToLinear(); return m; };
+      var FLOOR = -.952, SEAT = -.457, R1 = 2.008, R2 = 2.643, R3 = 2.854;
+      function lathe(pts, mat) { var m = new THREE.Mesh(new THREE.LatheGeometry(pts.map(function (q) { return new THREE.Vector2(q[0], q[1]); }), 96), mat); m.material.side = THREE.DoubleSide; g.add(m); return m; }
+      lathe([[0, FLOOR - .02], [R1, FLOOR - .02]], M(0x77736c, .95));                                   // the bed under the pebbles
+      lathe([[R1, FLOOR - .02], [R1, SEAT], [R2, SEAT]], M(0xcfc8ba, .8));                             // seat
+      lathe([[R2, SEAT], [R2, 0], [R3, 0]], M(0xb7b0a2, .85));                                         // block backrest
+      lathe([[R3, 0], [R3 + .32, .03], [R3 + .34, 0]], M(0x9a5b3e, .8));                               // brick ring
+      lathe([[R3 + .34, 0], [14, 0]], M(0x2f5220, 1));                                                  // lawn
+      // pebbles
+      var pg = new THREE.IcosahedronGeometry(.055, 0), pm = M(0x8b877f, .9), peb = new THREE.InstancedMesh(pg, pm, 900), d = new THREE.Object3D(), seed = 7;
+      function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+      for (var i = 0; i < 900; i++) { var rr = Math.sqrt(rnd()) * (R1 - .06), th = rnd() * Math.PI * 2, sc = .6 + rnd() * .9; d.position.set(Math.cos(th) * rr, FLOOR + .01, Math.sin(th) * rr); d.scale.set(sc, sc * .55, sc); d.rotation.set(0, rnd() * 3, 0); d.updateMatrix(); peb.setMatrixAt(i, d.matrix); }
+      g.add(peb);
+      // steps on the south side, 2216 wide, 280 treads, cut through the seat and the backrest
+      var sm = M(0xc3bcae, .85);
+      for (var k = 1; k <= 5; k++) { var top = FLOOR + k * (-FLOOR / 5), z0 = R3 + .34 - (5 - k + 1) * .28, hgt = top - FLOOR + .02; var st = new THREE.Mesh(new THREE.BoxGeometry(2.216, hgt, .28 + (k === 5 ? .1 : 0)), sm); st.position.set(0, FLOOR - .02 + hgt / 2, z0 + .14); g.add(st); }
+      // pavers on the approach: 915 with 610 gaps
+      for (var q = 0; q < 3; q++) { var pv = new THREE.Mesh(new THREE.BoxGeometry(1.5, .05, .915), M(0xbdb7aa, .9)); pv.position.set(0, .01, R3 + .34 + .5 + .457 + q * 1.525); g.add(pv); }
+      // one person on the seat, for scale
+      var skin = M(0xe9e4dc, .9), body = new THREE.Group();
+      var torso = new THREE.Mesh(new THREE.CylinderGeometry(.16, .19, .56, 16), skin); torso.position.y = .28; body.add(torso);
+      var head = new THREE.Mesh(new THREE.SphereGeometry(.11, 20, 14), skin); head.position.y = .72; body.add(head);
+      var legs = new THREE.Mesh(new THREE.BoxGeometry(.34, .14, .46), skin); legs.position.set(0, .05, .23); body.add(legs);
+      var shin = new THREE.Mesh(new THREE.BoxGeometry(.34, .44, .13), skin); shin.position.set(0, -.2, .44); body.add(shin);
+      body.position.set(-1.35, SEAT, -1.9); body.rotation.y = Math.atan2(1.35, 1.9); g.add(body);
+      return g;
+    }
+
     function start() {
-      var w = host.clientWidth, h = host.clientHeight;
+      var w = host.clientWidth, h = host.clientHeight, kit = KITS[host.dataset.kit] || {};
       var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
       renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(w, h, false);
       renderer.setClearColor(new THREE.Color(clear), 1); renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+      renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       var scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, w / h, .01, 2000);
-      scene.add(new THREE.HemisphereLight(0xffffff, new THREE.Color(clear).multiplyScalar(2.2), .55));
-      var key = new THREE.DirectionalLight(0xfff4e6, .95); key.position.set(7, 11, 6); scene.add(key);
-      var fil = new THREE.DirectionalLight(0xdfe8ff, .22); fil.position.set(-9, 3, -5); scene.add(fil);
+      var hemi = new THREE.HemisphereLight(0xffffff, 0x8a8478, .5); scene.add(hemi);
+      var key = new THREE.DirectionalLight(0xfff1dc, 2.1); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0004; key.shadow.normalBias = .02; scene.add(key); scene.add(key.target);
+      var fil = new THREE.DirectionalLight(0xdfe8ff, .25); fil.position.set(-9, 3, -5); scene.add(fil);
       var controls = new THREE.OrbitControls(camera, canvas); controls.enableDamping = true; controls.dampingFactor = .055; controls.screenSpacePanning = true;
       state = { renderer: renderer, scene: scene, camera: camera, controls: controls, raf: 0 };
-      var draco = new THREE.DRACOLoader(); draco.setDecoderPath(DRACO);
-      var loader = new THREE.GLTFLoader(); loader.setDRACOLoader(draco);
-      loader.load(host.dataset.model, function (gltf) {
-        var model = gltf.scene;
+
+      function stage(model) {
+        if (!state) return;
         // never show modelling leftovers: default primitives the exporter kept
         var junk = [];
         model.traverse(function (c) { if (c !== model && /^(cube|sphere|icosphere|uv ?sphere|cylinder|plane|cone|torus|suzanne)(\.\d+)?$/i.test(c.name || '')) junk.push(c); });
         junk.forEach(function (c) { c.parent && c.parent.remove(c); });
-        // a card model: one matte tint, glass kept see-through, hard edges drawn in
-        var edges = [];
+        // materials by what each part is; glass stays see-through; hard edges drawn in lightly
+        var edges = [], made = {};
+        function mat(spec) {
+          var k = String(spec); if (made[k]) return made[k];
+          var m = spec === 'glass' ? new THREE.MeshStandardMaterial({ color: 0xbfd6dc, transparent: true, opacity: .22, depthWrite: false, roughness: .08, metalness: 0 })
+            : new THREE.MeshStandardMaterial({ color: spec[0], roughness: spec[1], metalness: spec[2] });
+          m.color.convertSRGBToLinear(); m.userData.glass = spec === 'glass'; return (made[k] = m);
+        }
         model.traverse(function (c) {
           if (!c.isMesh) return;
-          var glass = false;
-          (Array.isArray(c.material) ? c.material : [c.material]).forEach(function (m) {
-            if (!m) return;
-            if (/glass|glaz/i.test(m.name || '')) { glass = true; m.color && m.color.set(clear).offsetHSL(0, 0, .18); m.transparent = true; m.opacity = .35; m.depthWrite = false; m.metalness = 0; m.roughness = .1; }
-            else if (!m.map && m.color) { m.color.set(tint); m.roughness = .82; m.metalness = 0; }
-            m.needsUpdate = true;
-          });
-          if (!glass && c.geometry) edges.push(c);
+          if (kit.skin) {
+            var own = (c.name || '') + ' ' + ((c.parent && c.parent.name) || '');
+            if (Array.isArray(c.material)) c.material = c.material.map(function (m) { return mat(kit.skin((m && m.name) || own)); });
+            else c.material = mat(kit.skin(((c.material && c.material.name) && c.material.name !== 'Material' ? c.material.name : own)));
+          }
+          var glass = (Array.isArray(c.material) ? c.material : [c.material]).some(function (m) { return m && m.userData.glass; });
+          c.castShadow = !glass; c.receiveShadow = !glass;
+          if (!glass && c.geometry && !c.isInstancedMesh && kit.skin) edges.push(c);
         });
-        var lineMat = new THREE.LineBasicMaterial({ color: new THREE.Color(clear).multiplyScalar(.6), transparent: true, opacity: .55 });
-        edges.forEach(function (c) { var l = new THREE.LineSegments(new THREE.EdgesGeometry(c.geometry, 35), lineMat); c.add(l); });
+        var lineMat = new THREE.LineBasicMaterial({ color: 0x000000, transparent: true, opacity: .16 });
+        edges.forEach(function (c) { c.add(new THREE.LineSegments(new THREE.EdgesGeometry(c.geometry, 35), lineMat)); });
         scene.add(model);
         var box = new THREE.Box3().setFromObject(model), ctr = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
         var md = Math.max(size.x, size.y, size.z) || 1, dist = (md * .5) / Math.tan((camera.fov * Math.PI / 180) * .5) * 2;
-        camera.position.set(ctr.x + dist * .55, ctr.y + dist * .42, ctr.z + dist * .72); camera.near = md / 200; camera.far = md * 100; camera.updateProjectionMatrix();
-        controls.target.copy(ctr); controls.minDistance = md * .3; controls.maxDistance = md * 12; controls.update();
+        // ground to catch the shadow, where the model has none of its own
+        if (kit.skin) { var gr = new THREE.Mesh(new THREE.CircleGeometry(md * 3, 64), new THREE.ShadowMaterial({ opacity: .28 })); gr.rotation.x = -Math.PI / 2; gr.position.set(ctr.x, box.min.y + md * .001, ctr.z); gr.receiveShadow = true; scene.add(gr); }
+        var sd = new THREE.Vector3().fromArray(kit.sun || [.5, .8, .45]).normalize();
+        key.position.copy(ctr).addScaledVector(sd, md * 2.2); key.target.position.copy(ctr);
+        var sc = key.shadow.camera; sc.left = -md * .9; sc.right = md * .9; sc.top = md * .9; sc.bottom = -md * .9; sc.near = md * .2; sc.far = md * 5; sc.updateProjectionMatrix();
+        camera.near = md / 400; camera.far = md * 100;
+        var out = { at: [ctr.x + dist * .55, ctr.y + dist * .42, ctr.z + dist * .72], to: [ctr.x, ctr.y, ctr.z], fov: 40, outside: true };
+        if (host.dataset.kit === 'o1') out = { at: [ctr.x + 6.4, 5.2, ctr.z + 8.2], to: [0, -.3, 0], fov: 40, outside: true };
+        var views = (kit.views || [{ n: 'Exterior' }]).map(function (v) {
+          if (v.frac) return { n: v.n, fov: v.fov, at: [box.min.x + size.x * v.frac[0], box.min.y + size.y * v.frac[1], box.min.z + size.z * v.frac[2]], to: [box.min.x + size.x * v.look[0], box.min.y + size.y * v.look[1], box.min.z + size.z * v.look[2]] };
+          return v.at ? v : { n: v.n, at: out.at, to: out.to, fov: out.fov, outside: true };
+        });
+        var lamp = null; if (kit.lamp) { lamp = new THREE.PointLight(0xffd9a8, 0, md * 1.6, 1.4); lamp.position.set(box.min.x + size.x * kit.lamp[0], box.min.y + size.y * kit.lamp[1], box.min.z + size.z * kit.lamp[2]); scene.add(lamp); }
+        state.box = box; state.views = views;
+        var fly = 0;
+        function go(v, instant) {
+          var p0 = camera.position.clone(), t0 = controls.target.clone(), f0 = camera.fov, p1 = new THREE.Vector3().fromArray(v.at), t1 = new THREE.Vector3().fromArray(v.to);
+          // inside, the pivot sits just ahead of the eye, so dragging looks around the room
+          if (!v.outside) t1 = p1.clone().add(t1.sub(p1).normalize().multiplyScalar(md * .02));
+          controls.minDistance = 0; controls.maxDistance = Infinity;
+          var s0 = performance.now(), dur = instant ? 0 : 1100; cancelAnimationFrame(fly);
+          (function tick(t) {
+            var k = dur ? Math.min(1, (t - s0) / dur) : 1, e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+            camera.position.lerpVectors(p0, p1, e); controls.target.lerpVectors(t0, t1, e); camera.fov = f0 + ((v.fov || 40) - f0) * e; camera.updateProjectionMatrix();
+            if (k < 1) fly = requestAnimationFrame(tick);
+            else { controls.minDistance = v.outside ? md * .3 : md * .005; controls.maxDistance = v.outside ? md * 12 : md * .06; controls.enablePan = !!v.outside; hemi.intensity = v.outside ? .5 : .8; if (lamp) lamp.intensity = v.outside ? 0 : 2.2; }
+          })(s0);
+          if (bar) [].forEach.call(bar.children, function (b) { b.classList.toggle('on', b.textContent === v.n); });
+        }
+        var bar = host.querySelector('.model-views');
+        if (views.length > 1) {
+          if (!bar) { bar = document.createElement('div'); bar.className = 'model-views'; host.appendChild(bar); }
+          bar.innerHTML = ''; bar.style.display = '';
+          views.forEach(function (v) { var bt = document.createElement('button'); bt.type = 'button'; bt.textContent = v.n; bt.addEventListener('click', function () { go(v); }); bar.appendChild(bt); });
+        }
+        go(views[0], true); controls.update();
         btn.style.display = 'none'; canvas.style.display = 'block'; note.style.display = 'block';
         (function loop() { if (!state) return; state.raf = requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
-      }, null, function () { btn.disabled = true; btn.textContent = 'Model unavailable'; state = null; });
+      }
+
+      var src = host.dataset.model;
+      if (src.indexOf('builtin:o1') === 0) { stage(buildO1()); return; }
+      var draco = new THREE.DRACOLoader(); draco.setDecoderPath(DRACO);
+      var loader = new THREE.GLTFLoader(); loader.setDRACOLoader(draco);
+      loader.load(src, function (gltf) { stage(gltf.scene); }, null, function () { btn.disabled = true; btn.textContent = 'Model unavailable'; state = null; });
     }
     btn.addEventListener('click', function () { if (state) return; btn.textContent = 'Loading…'; boot().then(start).catch(function () { btn.disabled = true; btn.textContent = 'Model unavailable'; }); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { en.forEach(function (e) { if (!e.isIntersecting) teardown(); }); }, { threshold: 0 }).observe(host);

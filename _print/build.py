@@ -89,17 +89,17 @@ P('''<section class="page intro">
     <p class="body">My work aims to take you out of a world of stimulation, stress and pressure, to live within yourself in peace and harmony. Each project here starts from how a person feels in a space: where they choose to stand, how close they sit to others, and how light moves through the day.</p>
     <div class="sw">
       <p class="k">Software</p>
-      <p class="sw-l">Revit &nbsp;&middot;&nbsp; Rhino &nbsp;&middot;&nbsp; Blender &nbsp;&middot;&nbsp; Lumion &nbsp;&middot;&nbsp; Veras AI &nbsp;&middot;&nbsp; Adobe InDesign &nbsp;&middot;&nbsp; Adobe Photoshop</p>
+      <p class="sw-l">Revit&nbsp;&nbsp;&middot;&nbsp; Rhino&nbsp;&nbsp;&middot;&nbsp; Dynamo&nbsp;&nbsp;&middot;&nbsp; Blender&nbsp;&nbsp;&middot;&nbsp; Lumion&nbsp;&nbsp;&middot;&nbsp; Veras&nbsp;&nbsp;&middot;&nbsp; Adobe Photoshop, Illustrator, InDesign</p>
       <p class="k" style="margin-top:14px">Skills</p>
-      <p class="sw-s">Plans, sections, elevations &nbsp;&middot;&nbsp; Concept development and spatial sequencing &nbsp;&middot;&nbsp; Massing and volumetric studies &nbsp;&middot;&nbsp; Solar and environmental analysis &nbsp;&middot;&nbsp; Digital modelling and visualisation &nbsp;&middot;&nbsp; Board layout</p>
+      <p class="sw-s">Plans, sections and elevations&nbsp;&middot; Concept development and spatial sequencing&nbsp;&middot; Massing and solar studies&nbsp;&middot; Site observation and analysis&nbsp;&middot; Schematic structural design&nbsp;&middot; Rendering and visualization&nbsp;&middot; 3D printing and physical models&nbsp;&middot; Presentation boards</p>
     </div>
   </div>
   <div class="in-r">
     <p class="k">Contents</p>
     <ol class="toc">
-      <li><span class="n">01</span><span class="t">Bay Square</span><span class="m">Savannah, GA &nbsp;&middot;&nbsp; ARCH 310 studio &nbsp;&middot;&nbsp; 2026</span><span class="p">03</span></li>
+      <li><span class="n">01</span><span class="t">Bay Square</span><span class="m">Savannah, GA &nbsp;&middot;&nbsp; ARCH 310 studio &nbsp;&middot;&nbsp; Fall 2026</span><span class="p">03</span></li>
       <li><span class="n">02</span><span class="t">The House of Meditation</span><span class="m">Tokyo &nbsp;&middot;&nbsp; Personal project &nbsp;&middot;&nbsp; 2025&ndash;26</span><span class="p">12</span></li>
-      <li><span class="n">03</span><span class="t">O1</span><span class="m">Kampala &nbsp;&middot;&nbsp; Built &nbsp;&middot;&nbsp; 2026</span><span class="p">16</span></li>
+      <li><span class="n">03</span><span class="t">O1</span><span class="m">Kampala &nbsp;&middot;&nbsp; Built &nbsp;&middot;&nbsp; Aug 2026</span><span class="p">16</span></li>
       <li><span class="n">04</span><span class="t">Garden Intellectual Space</span><span class="m">Kampala &nbsp;&middot;&nbsp; Proposal &nbsp;&middot;&nbsp; 2026</span><span class="p">19</span></li>
     </ol>
   </div>
@@ -112,7 +112,7 @@ P('''<section class="page opener bay">
   <div class="op-img">%s</div>
   <div class="op-t">
     <div><p class="k num">01</p><h2>Bay Square</h2><p class="lede">Come alone, and leave as part of Savannah.</p></div>
-    <dl class="facts"><dt>Location</dt><dd>502 W Bay St, Savannah, GA</dd><dt>Program</dt><dd>Public square, 306-seat theatre, green roof</dd><dt>Course</dt><dd>ARCH 310, SCAD, Fall 2026</dd><dt>Tools</dt><dd>Revit, Rhino, Lumion, Photoshop</dd></dl>
+    <dl class="facts"><dt>Location</dt><dd>502 W Bay St, Savannah, GA</dd><dt>Program</dt><dd>Public square, 306-seat theatre, green roof</dd><dt>Course</dt><dd>ARCH 310, SCAD, Fall 2026</dd><dt>Tools</dt><dd>Revit, Dynamo, Rhino, Blender, Lumion, Photoshop</dd></dl>
     <p class="body">Three levels, each shaped around a state of mind and arranged by proxemics, the distances people keep from each other. On the green roof you are alone with yourself above the city. At street level the square draws strangers into one shared room. Down in the theatre you become part of a larger community, all there for the same thing you are.</p>
   </div>
   %s
@@ -205,7 +205,7 @@ P('''<section class="page opener med">
   <div class="op-img">%s</div>
   <div class="op-t">
     <div><p class="k num">02</p><h2>The House of Meditation</h2><p class="lede">One chamber, one opening in the roof. The moving sun is the material.</p></div>
-    <dl class="facts"><dt>Location</dt><dd>Tokyo, Japan</dd><dt>Program</dt><dd>Experimental retreat</dd><dt>Year</dt><dd>2025&ndash;26, personal project</dd><dt>Tools</dt><dd>Revit, Photoshop, Blender</dd></dl>
+    <dl class="facts"><dt>Location</dt><dd>Tokyo, Japan</dd><dt>Program</dt><dd>Conceptual retreat</dd><dt>Year</dt><dd>2025&ndash;26, personal project</dd><dt>Tools</dt><dd>Revit, Photoshop, Blender</dd></dl>
     <p class="body">A compact retreat defined by compression, vertical release and controlled light. The sequence is compressed on purpose: a low recess carved out of the base, seven-foot rooms, narrow stairs, and then one room fifteen feet tall. Nothing in the chamber moves except the light.</p>
   </div>
   %s
@@ -246,7 +246,7 @@ P('''<section class="page opener o1">
   <div class="op-img">%s</div>
   <div class="op-t">
     <div><p class="k num">03</p><h2>O1</h2><p class="lede">Sit down in the pit and the lawn arrives at eye level.</p></div>
-    <dl class="facts"><dt>Location</dt><dd>Kampala, Uganda</dd><dt>Program</dt><dd>Garden pit for a family home</dd><dt>Year</dt><dd>2026</dd><dt>Status</dt><dd>Built, with a local contractor and landscape designer</dd></dl>
+    <dl class="facts"><dt>Location</dt><dd>Kampala, Uganda</dd><dt>Program</dt><dd>Sunken garden pit for a family home</dd><dt>Year</dt><dd>August 2026</dd><dt>Status</dt><dd>Built, with a local contractor and landscape designer</dd></dl>
     <p class="body">A place for gatherings, and for coffee alone in the morning. Designed and drawn for construction. Everything was sourced locally, and the brick ring was chosen to match the facade of the house. On the first day of site work I caught and corrected a depth error in my own section.</p>
     <div class="dims"><p><b>3&prime;-1&frac12;&Prime;</b>depth of the pit</p><p><b>1&prime;-6&Prime;</b>seat below the lawn</p><p><b>4016 mm</b>across the pebble floor</p></div>
   </div>

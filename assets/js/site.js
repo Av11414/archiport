@@ -457,6 +457,13 @@
         lamp: [.62, .8, .6],
         views: [{ n: 'Exterior' }, { n: 'Interior', frac: [.62, .2, .26], look: [.62, .62, .85], fov: 68 }]
       },
+      bay: {                                               // metres; carries its own materials from the Blender file
+        sun: [.42, .8, .5], own: true, lift: 1.2, key: 1.75,
+        views: [{ n: 'Exterior', at: [36, 21, 37], to: [2.5, 2.5, -2], fov: 40, outside: true },
+          { n: 'Roof', at: [9.4, 8.05, .4], to: [-4, 3.4, -7], fov: 72 },
+          { n: 'Lobby', at: [10.4, 1.62, 4.2], to: [-2, 2.3, -6], fov: 70 },
+          { n: 'Theatre', at: [3, -2.35, 2.5], to: [3, -4.7, -11], fov: 72, lamp: [3, -1.8, -3], glow: 1.6 }]
+      },
       o1: {
         sun: [.5, .8, .45],
         views: [{ n: 'From above' }, { n: 'Seated', at: [0, .3, 2.35], to: [0, .15, -2.6], fov: 62 }]
@@ -528,6 +535,11 @@
             if (Array.isArray(c.material)) c.material = c.material.map(function (m) { return mat(kit.skin((m && m.name) || own)); });
             else c.material = mat(kit.skin(((c.material && c.material.name) && c.material.name !== 'Material' ? c.material.name : own)));
           }
+          if (kit.own) (Array.isArray(c.material) ? c.material : [c.material]).forEach(function (m) {
+            if (!m || m.userData.seen) return; m.userData.seen = true;
+            if (m.transparent || m.opacity < 1) { m.userData.glass = true; m.depthWrite = false; m.opacity = .2; m.roughness = .08; }
+            else if (kit.lift) { m.color.multiplyScalar(kit.lift); m.metalness = Math.min(m.metalness, .4); }
+          });
           var glass = (Array.isArray(c.material) ? c.material : [c.material]).some(function (m) { return m && m.userData.glass; });
           c.castShadow = !glass; c.receiveShadow = !glass;
           if (!glass && c.geometry && !c.isInstancedMesh && kit.skin) edges.push(c);
@@ -539,6 +551,7 @@
         var md = Math.max(size.x, size.y, size.z) || 1, dist = (md * .5) / Math.tan((camera.fov * Math.PI / 180) * .5) * 2;
         // ground to catch the shadow, where the model has none of its own
         if (kit.skin) { var gr = new THREE.Mesh(new THREE.CircleGeometry(md * 3, 64), new THREE.ShadowMaterial({ opacity: .28 })); gr.rotation.x = -Math.PI / 2; gr.position.set(ctr.x, box.min.y + md * .001, ctr.z); gr.receiveShadow = true; scene.add(gr); }
+        if (kit.key) key.intensity = kit.key;
         var sd = new THREE.Vector3().fromArray(kit.sun || [.5, .8, .45]).normalize();
         key.position.copy(ctr).addScaledVector(sd, md * 2.2); key.target.position.copy(ctr);
         var sc = key.shadow.camera; sc.left = -md * .9; sc.right = md * .9; sc.top = md * .9; sc.bottom = -md * .9; sc.near = md * .2; sc.far = md * 5; sc.updateProjectionMatrix();
@@ -549,6 +562,7 @@
           if (v.frac) return { n: v.n, fov: v.fov, at: [box.min.x + size.x * v.frac[0], box.min.y + size.y * v.frac[1], box.min.z + size.z * v.frac[2]], to: [box.min.x + size.x * v.look[0], box.min.y + size.y * v.look[1], box.min.z + size.z * v.look[2]] };
           return v.at ? v : { n: v.n, at: out.at, to: out.to, fov: out.fov, outside: true };
         });
+        var vlamp = null; if (views.some(function (v) { return v.lamp; })) { vlamp = new THREE.PointLight(0xffe2bd, 0, md * .9, 1.2); scene.add(vlamp); }
         var lamp = null; if (kit.lamp) { lamp = new THREE.PointLight(0xffd9a8, 0, md * 1.6, 1.4); lamp.position.set(box.min.x + size.x * kit.lamp[0], box.min.y + size.y * kit.lamp[1], box.min.z + size.z * kit.lamp[2]); scene.add(lamp); }
         state.box = box; state.views = views;
         var fly = 0;
@@ -562,7 +576,7 @@
             var k = dur ? Math.min(1, (t - s0) / dur) : 1, e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
             camera.position.lerpVectors(p0, p1, e); controls.target.lerpVectors(t0, t1, e); camera.fov = f0 + ((v.fov || 40) - f0) * e; camera.updateProjectionMatrix();
             if (k < 1) fly = requestAnimationFrame(tick);
-            else { controls.minDistance = v.outside ? md * .3 : md * .005; controls.maxDistance = v.outside ? md * 12 : md * .06; controls.enablePan = !!v.outside; hemi.intensity = v.outside ? .5 : .8; if (lamp) lamp.intensity = v.outside ? 0 : 2.2; }
+            else { controls.minDistance = v.outside ? md * .3 : md * .005; controls.maxDistance = v.outside ? md * 12 : md * .06; controls.enablePan = !!v.outside; hemi.intensity = v.outside ? .5 : .8; if (lamp) lamp.intensity = v.outside ? 0 : 2.2; if (vlamp) { vlamp.intensity = v.lamp ? v.glow || 1.5 : 0; if (v.lamp) vlamp.position.fromArray(v.lamp); } controls.maxPolarAngle = v.outside && kit.own ? Math.PI / 2 - .04 : Math.PI; }
           })(s0);
           if (bar) [].forEach.call(bar.children, function (b) { b.classList.toggle('on', b.textContent === v.n); });
         }

@@ -618,3 +618,10 @@
 .bf-mass .sheet { aspect-ratio: 5 / 4; display: flex; align-items: center; }
 .bf-mass .sheet svg, .bf-mass .sheet img { max-height: 100%; }
 @media (min-width: 720px) { .bs-jump { max-width: 58%; } }
+
+/* the 3D model on the Bay Square pages */
+.bf-model { margin-top: clamp(36px, 6vh, 64px); background: #e9e4d8; }
+.bf-model + .model-grid { margin-top: clamp(14px, 2vw, 24px); }
+.bf-model { background: #e9e4d8 url(../../images/bay/model-poster.webp) center / cover no-repeat; }
+.bf-model .model-btn { background: var(--ink, #14120f); color: #f2eee6; border-color: transparent; padding: 15px 24px; box-shadow: 0 10px 40px rgba(0,0,0,.22); }
+.bf-model .model-btn:hover { background: var(--blue, #2c46bf); color: #fff; }
